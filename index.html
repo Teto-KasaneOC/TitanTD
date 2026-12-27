@@ -872,7 +872,7 @@ const CHANGES = [
 /* GLOBAL VOTES (Firebase Realtime Database): paste your database URL here, e.g.
    "https://your-project-default-rtdb.firebaseio.com"  (no slash at the end).
    Empty = votes stay local to each browser (or use VOTES_URL below). */
-const FIREBASE_URL = "https://global-votes-default-rtdb.firebaseio.com";
+const FIREBASE_URL = "https://titantd-voting-default-rtdb.firebaseio.com";
 const FB = FIREBASE_URL.replace(/\/+$/, "");
 let fbStatus = { state: FB ? "wait" : "off", at: null, msg: "" };
 const fbKey = n => n.replace(/[^A-Za-z0-9]+/g, "_");   /* Firebase keys cannot contain . $ # [ ] / */
