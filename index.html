@@ -666,7 +666,7 @@ const data = {
     { name: "Shiny Enhanced Energy TV", price: 1500, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027396/etv.png" },
     { name: "Shiny Enhanced Samurai Camera", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115449/samurai_camera_guy_Enhanced.png" },
     { name: "Shiny Enhanced Samurai TV", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115450/Samurai_Tv_Guy.png" },
-    { name: "Shiny Frankengineer", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115439/frankengineer.png" },
+    { name: "Shiny Frankengineer", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473451/frankengineer.webp" },
     { name: "Shiny Frankengineer (shocked)", price: 4, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115439/frankengineer.png" },
     { name: "Shiny Glitch Camera", price: 20, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115440/Glitched_camera_guy.png" },
     { name: "Shiny Golden Buzzsaw Camera", price: 12, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028639/golden_saw.webp" },
@@ -676,7 +676,7 @@ const data = {
     { name: "Shiny Golden Hero Speaker (revived)", price: 150, demand: 6, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028665/golden_hero.webp" },
     { name: "Shiny Golden Mace Camera", price: 10, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028632/golden_mace.webp" },
     { name: "Shiny Golden Scientist TV", price: 200, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028657/golden_scientist.webp" },
-    { name: "Shiny Grillmaster TV", price: 30, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789554920/Grill_Tv.webp" },
+    { name: "Shiny Grillmaster TV", price: 30, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115442/Grill_Tv.png" },
     { name: "Shiny Grillmaster TV (chef)", price: 44, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/Chief.webp" },
     { name: "Shiny Hero Speaker", price: 26, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029956/hero.webp" },
     { name: "Shiny Hero Speaker (revived)", price: 30, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115442/Hero_Revive.png" },
@@ -792,12 +792,12 @@ sortEl.addEventListener("change", render);
 /* ---------- pages ---------- */
 function show(page) {
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "page-" + page));
-  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.page === page));
+  document.querySelectorAll("#nav button[data-page]").forEach(b => b.classList.toggle("on", b.dataset.page === page));
   document.body.classList.toggle("calc-on", page === "calculator");
   scrollTo({ top: 0 });
   if (typeof onPageShow === "function") onPageShow(page);
 }
-document.getElementById("nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.page); });
+document.getElementById("nav").addEventListener("click", e => { const b = e.target.closest("button[data-page]"); if (b) show(b.dataset.page); });
 grid.addEventListener("click", e => {
   const b = e.target.closest(".vote");
   if (!b) return;
@@ -1737,7 +1737,7 @@ function reportModal(t) {
       await fb("/reports/" + t.by + "/" + me.id, "PUT", rep);
       if (box.querySelector("#rb").checked) { banUser(t.by, t.name); drawTrade(); }
       m("Report sent. A moderator will review it.", true);
-      setTimeout(closeModal, 1400);
+      setTimeout(() => { if (modalEl.contains(box)) closeModal(); }, 1400);
     } catch (e) { m(dbErr(e)); }
   };
 }
@@ -1778,7 +1778,7 @@ function listModal() {
    This is a convenience lock, not real security: the code is checked inside the page.
    To change the code: open the page, press F12, open Console, run   await modHash("your new code")
    then paste the long result into MOD_CODE_HASH below. */
-const MOD_CODE_HASH = "ad54f63398c113795d539d0c44635bf2c3ea8f0f00db8031c5b35399f92e1a7d";
+const MOD_CODE_HASH = "924396185d3acf1c0025ff5e5c0178012042fe1dcb51e1e8c6301fc3ad3e790b";
 async function modHash(t) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
   return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
