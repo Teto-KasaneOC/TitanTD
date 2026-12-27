@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titan TD Tower Defense | Value List</title>
+<style>
+:root{
+  --bg:#05070a; --panel:#070c12; --cyan:#2ab8f0; --cyan-d:#146a8f; --text:#e8f4fb; --muted:#7f95a6;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  min-height:100vh; color:var(--text); background:var(--bg);
+  background-image:radial-gradient(900px 500px at 50% -120px,rgba(42,184,240,.16),transparent 70%),linear-gradient(90deg,#000 0,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 76%,#000 100%);background-attachment:fixed;
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif; padding:28px clamp(14px,5vw,80px) 60px;
+}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+
+/* panels share the Units-menu look: dark fill, cyan outline */
+.panel{background:var(--panel);border:2px solid var(--cyan);border-radius:8px;box-shadow:0 0 18px rgba(42,184,240,.25),inset 0 0 30px rgba(42,184,240,.05)}
+.nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:14px}
+.nav button{
+  font:inherit;font-weight:800;font-size:16px;color:var(--text);cursor:pointer;
+  background:#0d141c;border:2px solid #25384a;border-radius:8px;padding:10px 22px;transition:.15s;
+}
+.nav button:hover{border-color:var(--cyan);box-shadow:0 0 12px rgba(42,184,240,.4)}
+.nav button.on{background:linear-gradient(135deg,#1f6f95,#154a66);border-color:var(--cyan);box-shadow:0 0 14px rgba(42,184,240,.55)}
+
+.page{display:none;padding:26px 22px 30px}
+.page.on{display:block}
+h1{text-align:center;font-size:42px;font-style:italic;font-weight:900;letter-spacing:1px;color:var(--cyan);text-shadow:0 0 16px rgba(42,184,240,.6)}
+
+.tools{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 26px}
+.search{flex:1 1 320px;padding:2px;border-radius:999px;background:linear-gradient(90deg,#25384a,#25384a);transition:.2s}
+.search:focus-within{background:linear-gradient(90deg,#2ab8f0,#a24bff,#ff2b3d,#ffc21a,#2ab8f0);background-size:300% 100%;animation:slide 5s linear infinite;box-shadow:0 0 22px rgba(42,184,240,.45)}
+.search div{display:flex;align-items:center;gap:10px;background:#0a1118;border-radius:999px;padding:0 18px}
+.search svg{width:20px;height:20px;flex:none;stroke:var(--cyan);fill:none;stroke-width:2.4}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px;padding:14px 0}
+.search input::placeholder{color:var(--muted)}
+select{font:inherit;font-weight:700;color:var(--text);background:#0d141c;border:2px solid #25384a;border-radius:999px;padding:12px 18px;cursor:pointer}
+select:hover,select:focus{border-color:var(--cyan);outline:0}
+@keyframes slide{to{background-position:300% 0}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:20px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+
+/* card: only the beveled outline carries the rarity color */
+.card{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 45%,transparent));transition:transform .18s,filter .18s}
+.card:hover{transform:translateY(-5px);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c) 85%,transparent))}
+.edge{background:var(--c);padding:3px;border-radius:20px}
+.in{background:#06090e;border-radius:17px;padding:14px 12px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:background .18s}
+.card:hover .in{background:#0b121a}
+.imgbox{width:118px;height:118px;border-radius:14px;background:#1a1d23;border:3px solid #3b4049;display:grid;place-items:center;overflow:hidden}
+.imgbox img{width:100%;height:100%;object-fit:contain}
+.name{font-weight:800;font-size:15px;text-align:center;line-height:1.2;min-height:38px;display:grid;place-items:center}
+.pill{width:100%;text-align:center;font-weight:800;font-size:13px;padding:5px 8px;border-radius:999px;border:2px solid #34455a;background:#111a24}
+.pill.rar{color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#0a0f15)}
+.pill.dem{color:#ffd48a}
+.pill.uttv{display:flex;align-items:center;justify-content:center;gap:6px;color:#e6d6ff;border-color:#6a4fa8;background:#1a1330}
+.pill.uttv img{width:18px;height:18px;object-fit:contain}
+.vote{
+  width:100%;margin-top:2px;font:inherit;font-weight:800;font-size:12px;color:var(--cyan);cursor:pointer;
+  background:transparent;border:2px solid var(--cyan-d);border-radius:8px;padding:6px 4px;transition:.15s;
+}
+.vote:hover{background:var(--cyan);color:#021018;border-color:var(--cyan)}
+
+.shiny .edge{background:linear-gradient(120deg,#ff3b3b,#ffb02e,#f5ff3b,#3bff7a,#3bd1ff,#8a5bff,#ff3bd4,#ff3b3b);background-size:300% 100%;animation:slide 6s linear infinite}
+.shiny .pill.rar{background:linear-gradient(120deg,#33141c,#2e2a12,#12301f,#122a33,#2a1a3d);color:#f1e6ff;border-color:#b99aff}
+
+/* votes page */
+.note{max-width:780px;margin:16px auto 0;text-align:center;color:#c3d8e6;background:#0b141d;border:2px solid #1f3a50;border-radius:14px;padding:12px 18px;font-size:14px;line-height:1.5}
+.note + .note{margin-top:10px}
+.vsec{margin-top:34px}
+.vsec .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.vsec h2{font-size:26px;font-style:italic;font-weight:900;color:var(--cyan);text-shadow:0 0 12px rgba(42,184,240,.5)}
+.vsec.hot h2{color:#ff6a3d;text-shadow:0 0 14px rgba(255,106,61,.55)}
+.vsec.avoided h2{color:#8fb3cc;text-shadow:none}
+.vsub{color:var(--muted);font-size:14px;margin:4px 0 16px}
+.vcount{font-size:11px;font-weight:700;color:var(--muted);margin-top:-2px}
+.vbar{width:100%;height:10px;border-radius:999px;background:#ff4d5e;overflow:hidden}
+.vbar i{display:block;height:100%;background:#3ddc84;transition:width .25s}
+.vbar.none{background:#26323d}
+.vtxt{display:flex;justify-content:space-between;width:100%;font-size:12px;font-weight:800}
+.vtxt .r{color:#3ddc84}.vtxt .d{color:#ff4d5e}
+.res{width:100%;text-align:center;font-size:12px;font-weight:800;color:#c3d8e6;min-height:16px}
+.res.raise{color:#3ddc84}.res.drop{color:#ff4d5e}
+.vbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:100%}
+.vb{font:inherit;font-weight:800;font-size:10.5px;white-space:nowrap;padding:7px 0;border-radius:8px;border:2px solid var(--b);color:var(--b);background:transparent;cursor:pointer;transition:.12s}
+.vb:hover,.vb.sel{background:var(--b);color:#05070a}
+.vb:disabled{opacity:.35;cursor:not-allowed}
+.vb:disabled:hover{background:transparent;color:var(--b)}
+.vb:disabled.sel:hover{background:var(--b);color:#05070a}
+.vstatus{max-width:780px;margin:18px auto 0;text-align:center;font-weight:800;font-size:16px;padding:12px 18px;border-radius:14px;border:2px solid #25384a;background:#0b141d}
+.vstatus.open{border-color:#3ddc84;color:#3ddc84}
+.vstatus.closed{border-color:#ff4d5e;color:#ff4d5e}
+.vsec.winners h2{color:#ffc21a;text-shadow:0 0 14px rgba(255,194,26,.5)}
+.wrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#0b141d;border:2px solid var(--c);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.wrow img{width:52px;height:52px;object-fit:contain;border-radius:10px;background:#1a1d23;flex:none}
+.wrow .wn{flex:1 1 180px;font-weight:800;font-size:15px;min-width:0}
+.wrow .wn small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.wrow .wr{font-weight:800;font-size:14px}
+.wrow .wr.raise{color:#3ddc84}.wrow .wr.drop{color:#ff4d5e}
+.wrow .wv{font-weight:800;font-size:14px;color:#c3d8e6;white-space:nowrap}
+.vlive{max-width:780px;margin:14px auto 0;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:800;color:#c3d8e6;text-align:center}
+.vlive i{width:10px;height:10px;border-radius:50%;background:#ffc21a;display:inline-block;flex:none}
+.vlive.live i{background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+.vlive.error i{background:#ff4d5e;box-shadow:0 0 8px #ff4d5e}
+.vlive button{font:inherit;font-weight:800;font-size:12px;color:var(--cyan);background:transparent;border:2px solid var(--cyan-d);border-radius:8px;padding:3px 10px;cursor:pointer}
+.vlive button:hover{background:var(--cyan);color:#021018}
+.vstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;max-width:780px;margin:12px auto 0}
+.vstat{background:#0b141d;border:2px solid #1f3a50;border-radius:14px;padding:10px 8px;text-align:center}
+.vstat b{display:block;font-size:24px;font-weight:900}
+.vstat span{font-size:12px;color:var(--muted);font-weight:700}
+.vstat.r b{color:#3ddc84}.vstat.d b{color:#ff4d5e}.vstat.s b{color:#8fb3cc}
+.vb.raise{--b:#3ddc84}.vb.stable{--b:#8fb3cc}.vb.drop{--b:#ff4d5e}
+
+/* side panel */
+.side{position:fixed;top:0;right:0;height:100%;width:min(320px,88vw);transform:translateX(100%);transition:transform .25s;z-index:30;background:var(--panel);border-left:2px solid var(--cyan);box-shadow:-8px 0 30px rgba(0,0,0,.5)}
+.side.open{transform:none}
+.side-in{height:100%;overflow:auto;padding:22px 18px}
+.side h2{color:var(--cyan);font-size:22px;font-style:italic;margin-bottom:14px}
+.side-tab{position:absolute;left:-42px;top:38%;writing-mode:vertical-rl;font:inherit;font-weight:800;font-size:14px;color:var(--text);cursor:pointer;background:linear-gradient(135deg,#1f6f95,#154a66);border:2px solid var(--cyan);border-right:0;border-radius:10px 0 0 10px;padding:14px 8px}
+.chg{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#0d141c;border:2px solid #25384a;border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:14px;font-weight:700}
+.chg b{font-size:13px;white-space:nowrap}
+.chg.up b{color:#3ddc84}.chg.down b{color:#ff4d5e}
+.none-yet{color:var(--muted);font-size:14px;line-height:1.5}
+.blnote{font-size:12px;font-weight:800;color:#ff8a8a;text-align:center;line-height:1.35;padding:4px 2px}
+.vsec.blacklisted h2{color:#ff8a8a;text-shadow:none}
+/* date header in Value Changes: a line above and below the date */
+.cdate{margin:18px 0 12px;padding:8px 0;text-align:center;font-weight:900;font-size:14px;letter-spacing:.5px;color:var(--cyan);border-top:2px solid var(--cyan-d);border-bottom:2px solid var(--cyan-d)}
+.cdate:first-child{margin-top:0}
+
+/* value calculator */
+.verdict{width:100%;margin:0;text-align:center;font-weight:800;font-size:18px;padding:12px 18px;border-radius:14px;border:2px solid #25384a;background:#0b141d;color:#c3d8e6}
+.verdict.win{border-color:#3ddc84;color:#3ddc84}.verdict.lose{border-color:#ff4d5e;color:#ff4d5e}.verdict.fair{border-color:#ffc21a;color:#ffc21a}
+.verdict button{display:block;margin:10px auto 0;font:inherit;font-size:13px;font-weight:800;color:var(--text);background:#0d141c;border:2px solid #25384a;border-radius:8px;padding:4px 12px;cursor:pointer}
+.csides{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:16px;margin-top:24px;align-items:start}
+.cmid{align-self:center;position:sticky;top:24px}
+.cside{background:#080e15;border:2px solid #1f3a50;border-radius:16px;padding:16px;min-width:0}
+.cside h2{color:var(--cyan);font-size:24px;font-style:italic;text-align:center;margin-bottom:12px}
+.offer{min-height:300px;max-height:58vh;overflow:auto;background:#05090e;border:2px dashed #25384a;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:8px}
+.orow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;border:2px solid var(--c);border-radius:12px;padding:8px;background:#0a1118}
+.orow img{width:44px;height:44px;object-fit:contain;border-radius:8px;background:#1a1d23}
+.oinfo{min-width:0;display:flex;flex-direction:column;gap:6px}
+.oname{font-size:13px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.obar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ov{font-size:12px;font-weight:800;color:#c3d8e6;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:5px;font-size:13px}
+.qty b{min-width:22px;text-align:center}
+.qty button{width:26px;height:26px;border-radius:8px;border:2px solid #34455a;background:#111a24;color:var(--text);font:inherit;font-weight:900;cursor:pointer;line-height:1}
+.qty button:hover{border-color:var(--cyan)}
+.qty button.del{color:#ff4d5e;border-color:#5a2a33;margin-left:4px}
+.qty button.del:hover{border-color:#ff4d5e}
+.totals{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;font-weight:800}
+.totals .tu{display:flex;align-items:center;gap:6px;color:#e6d6ff}
+.totals img{width:20px;height:20px;object-fit:contain}
+.search.small{display:block;flex:1 1 220px;min-width:180px}
+.search.small input{padding:10px 0;font-size:14px}
+.mini{font:inherit;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:12px;border:2px solid var(--c);background:#0a1118;transition:.12s}
+.mini:hover{background:#111c27;transform:translateY(-2px)}
+.mini img{width:56px;height:56px;object-fit:contain;border-radius:8px;background:#1a1d23}
+.mini span{font-size:10.5px;font-weight:800;text-align:center;line-height:1.15}
+.mini em{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:700}
+.mini.shiny,.orow.shiny{border-color:transparent;background:linear-gradient(#0a1118,#0a1118) padding-box,linear-gradient(120deg,#ff3b3b,#ffb02e,#f5ff3b,#3bff7a,#3bd1ff,#8a5bff,#ff3bd4) border-box}
+.mini.picked{box-shadow:0 0 0 3px #fff,0 0 14px var(--c)}
+
+/* bottom bar for the calculator */
+.dock{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(7,12,18,.97);border-top:2px solid var(--cyan);box-shadow:0 -8px 30px rgba(0,0,0,.6);padding:10px clamp(12px,3vw,40px) 12px}
+body.calc-on .dock{display:block}
+body.calc-on{padding-bottom:350px}
+.dock-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.dsel{display:flex;align-items:center;gap:8px;min-width:200px;flex:1 1 200px;font-size:13px;line-height:1.25}
+.dsel img{width:38px;height:38px;object-fit:contain;border-radius:8px;background:#1a1d23;flex:none}
+.dsel em{font-style:normal;color:var(--muted);font-weight:700}
+.amt{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px}
+.amt button{width:30px;height:30px;border-radius:8px;border:2px solid #34455a;background:#111a24;color:var(--text);font:inherit;font-weight:900;cursor:pointer}
+.amt button:hover{border-color:var(--cyan)}
+.amt input{width:64px;text-align:center;font:inherit;font-weight:800;color:var(--text);background:#0d141c;border:2px solid #25384a;border-radius:8px;padding:5px 4px}
+.dbtn{font:inherit;font-weight:800;font-size:14px;color:#05070a;border:2px solid transparent;border-radius:999px;padding:9px 18px;cursor:pointer;transition:.15s}
+.dbtn.give{background:var(--cyan)}
+.dbtn.recv{background:#ffc21a}
+.dbtn:hover{filter:brightness(1.15);box-shadow:0 0 14px rgba(255,255,255,.3)}
+.dfilters{justify-content:flex-start;margin-top:10px;gap:8px}
+.dfilters button{padding:5px 14px;font-size:13px}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:14px 4px 10px;margin-top:10px;scrollbar-color:#2ab8f0 #0a1118}
+.strip .mini{flex:0 0 124px;padding:10px 6px;gap:5px}
+.strip .mini img{width:88px;height:88px}
+.strip .mini span{font-size:12.5px;min-height:30px}
+.strip .mini em{font-size:12.5px}
+@media(max-width:900px){.csides{grid-template-columns:1fr}.cmid{order:-1;position:static}body.calc-on{padding-bottom:390px}}
+.card.secret .pill.rar{color:#fff;background:#2b0a62;border-color:#4b16a8}
+.card.unobtainable .pill.rar{color:#fff;background:#000;border-color:#3b4250}
+.card.unobtainable .edge{outline:1px solid #3b4250}
+.card.unobtainable{filter:drop-shadow(0 0 5px rgba(255,255,255,.16))}
+.card.unobtainable:hover{filter:drop-shadow(0 0 14px rgba(255,255,255,.4))}
+.mini.unobtainable,.orow.unobtainable{border-color:#3b4250}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.filters button{font:inherit;font-weight:800;font-size:14px;color:var(--text);background:#0d141c;border:2px solid var(--fc);border-radius:999px;padding:8px 18px;cursor:pointer;transition:.15s}
+.filters button:hover{box-shadow:0 0 12px var(--fc)}
+.filters button.on{background:var(--fc);color:#05070a;box-shadow:0 0 14px var(--fc)}
+.filters button[data-f=secret].on{color:#fff}
+.filters button[data-f=shiny].on{background:linear-gradient(120deg,#ff3b3b,#ffb02e,#f5ff3b,#3bff7a,#3bd1ff,#8a5bff,#ff3bd4)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:560px){h1{font-size:32px}.grid{grid-template-columns:repeat(2,1fr);gap:14px}.imgbox{width:92px;height:92px}}
+
+/* discord mark (top left of the menu bar) */
+.nav{position:relative;padding:14px 72px}
+.discord{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:12px;background:#5865f2;display:grid;place-items:center;border:2px solid #25384a;transition:.15s}
+.discord:hover{box-shadow:0 0 14px rgba(88,101,242,.85);border-color:#fff}
+.discord svg{width:26px;height:26px;fill:#fff}
+body.listing-open .discord{display:none}
+@media(max-width:700px){.nav{padding:14px 14px 14px 68px}}
+
+/* popups */
+#modal{display:none}
+#modal.on{display:block}
+.mwrap{position:fixed;inset:0;z-index:50;background:rgba(2,4,8,.96);overflow:auto;padding:24px clamp(12px,4vw,60px);display:flex;justify-content:center;align-items:flex-start}
+.mbox{width:100%;max-width:560px;padding:20px;margin:auto}
+.mwrap.list .mbox{max-width:1180px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.mbox h2{color:var(--cyan);font-style:italic;font-size:24px}
+.mfoot{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.mbox textarea,.mbox select,.pform input[type=text]{width:100%;font:inherit;color:var(--text);background:#0d141c;border:2px solid #25384a;border-radius:10px;padding:10px;margin:8px 0}
+.mbox textarea{min-height:90px;resize:vertical}
+.pmsg{min-height:20px;font-weight:800;font-size:13px;color:#ff8a8a;text-align:center;margin-top:6px}
+.pmsg.ok{color:#3ddc84}
+.dbtn.plain{background:#0d141c;color:var(--text);border-color:#25384a}
+.msgrow{background:#0d141c;border:2px solid #25384a;border-radius:12px;padding:10px;margin-bottom:8px;font-size:14px}
+.msgrow b{color:var(--cyan)}
+.msgrow small{color:var(--muted);font-weight:700;margin-left:6px}
+.msgrow p{margin:6px 0;overflow-wrap:anywhere}
+.msgrow .mb{display:flex;gap:8px}
+.msgrow .mb button{font:inherit;font-weight:800;font-size:12px;color:var(--cyan);background:transparent;border:2px solid var(--cyan-d);border-radius:8px;padding:3px 10px;cursor:pointer}
+
+/* profile + inventory */
+.pform{max-width:640px;margin:22px auto 0}
+.pbar{display:flex;align-items:center;gap:12px;margin:22px 0 14px;font-weight:800;font-size:18px}
+.av{width:38px;height:38px;border-radius:10px;background:#1a1d23;object-fit:contain;flex:none;display:inline-block}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;max-height:240px;overflow:auto;padding:6px;margin:8px 0;background:#05090e;border:2px dashed #25384a;border-radius:12px}
+.avgrid button{border:2px solid #25384a;border-radius:10px;background:#1a1d23;padding:2px;cursor:pointer}
+.avgrid button.sel{border-color:#fff;box-shadow:0 0 10px var(--cyan)}
+.avgrid img{width:100%;aspect-ratio:1;object-fit:contain}
+.pk-sh{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;cursor:pointer}
+.inv-wrap{display:grid;gap:16px;margin-top:10px}
+
+/* trading */
+.tbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 14px}
+.tbar .tl{display:flex;gap:8px}
+.tbar .tl button,.dmbar{font:inherit;font-weight:800;font-size:14px;color:var(--text);background:#0d141c;border:2px solid #25384a;border-radius:8px;padding:9px 18px;cursor:pointer}
+.tbar .tl button.on{background:linear-gradient(135deg,#1f6f95,#154a66);border-color:var(--cyan)}
+.dmbar{flex:1 1 220px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dmbar:hover,.tbar .tl button:hover{border-color:var(--cyan)}
+.dmbar small{color:var(--muted);margin-left:8px}
+.tgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.ocard{background:#080e15;border:2px solid #1f3a50;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ohead{display:flex;align-items:center;gap:10px}
+.ohead small{margin-left:auto;color:var(--muted);font-weight:700;font-size:12px}
+.oswap{display:grid;grid-template-columns:1fr 24px 1fr;gap:6px;align-items:center}
+.oside{background:#05090e;border:2px dashed #25384a;border-radius:12px;padding:8px;min-height:120px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.oside h4{font-size:12px;color:var(--muted)}
+.ounits{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.tth{position:relative;width:46px;height:46px;border-radius:10px;border:2px solid var(--c);background:#1a1d23}
+.tth img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+.tth i{position:absolute;right:-4px;bottom:-4px;background:#05070a;color:#fff;font-style:normal;font-size:10px;font-weight:900;border-radius:6px;padding:0 3px}
+.tth.shiny{border-color:transparent;background:linear-gradient(#1a1d23,#1a1d23) padding-box,linear-gradient(120deg,#ff3b3b,#ffb02e,#f5ff3b,#3bff7a,#3bd1ff,#8a5bff,#ff3bd4) border-box}
+.more{align-self:center;font-weight:800;font-size:12px;color:var(--muted)}
+.oarrow{text-align:center;font-weight:900;color:var(--cyan);font-size:22px}
+.obtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.obtns .vote{margin:0}
+.vote.rep{color:#ff8a8a;border-color:#5a2a33}
+.vote.rep:hover{background:#ff4d5e;color:#05070a;border-color:#ff4d5e}
+.lside{margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="panel nav" id="nav">
+    <a class="discord" href="https://discord.gg/Th7hexy3Kq" target="_blank" rel="noopener noreferrer" aria-label="Join the Titan TD Discord server" title="Titan TD Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+    <button data-page="list" class="on">Value List</button>
+    <button data-page="votes">Votes</button>
+    <button data-page="shinyvotes">Shiny Votes</button>
+    <button data-page="calculator">Value Calculator</button>
+    <button data-page="inventory">Inventory</button>
+    <button data-page="trading">Trading</button>
+  </nav>
+
+  <section class="panel page on" id="page-list">
+    <h1>Value List</h1>
+    <p class="note">Devs decide the Shiny values. Cast your Shiny votes in Shiny Votes.</p>
+    <p class="note"><b>Creators Note:</b> Please don't manipulate values because I will be checking in every week at the end of the votes to make sure there are none. If there are any, I will be forced to block that unit's vote and leave it the way it is for 2 weeks.</p>
+    <div class="filters" id="filters"></div>
+    <div class="tools">
+      <label class="search"><div>
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Search units and items..." autocomplete="off">
+      </div></label>
+      <select id="sort" aria-label="Sort">
+        <option value="price-desc">Price: High to Low</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="demand-desc">Demand: High to Low</option>
+        <option value="rarity-desc">Rarity: Highest First</option>
+        <option value="name-asc">Name: A to Z</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="panel page" id="page-votes">
+    <h1>Votes</h1>
+    <p class="note">Note: Votes are drawn every 2 weeks. Voting stays open for 1 week and ends in exactly 7 days. When voting ends, the winners of the week are shown and voting is turned off for the next week. Values are not changed automatically: the creator updates them manually.</p>
+    <p class="note">Votes: 48% to 52% is a tie, 47% or lower is a drop and 53% or higher is a raise. Stable votes are not counted, only raise and drop.</p>
+    <div class="tools">
+      <label class="search"><div>
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="vq" type="search" placeholder="Search units and items..." autocomplete="off">
+      </div></label>
+    </div>
+    <div id="vgrid"></div>
+  </section>
+
+  <section class="panel page" id="page-shinyvotes">
+    <h1>Shiny Votes</h1>
+    <p class="note">Note: Votes are drawn every 2 weeks. Voting stays open for 1 week and ends in exactly 7 days. When voting ends, the winners of the week are shown and voting is turned off for the next week. Values are not changed automatically: the creator updates them manually.</p>
+    <p class="note">Votes: 48% to 52% is a tie, 47% or lower is a drop and 53% or higher is a raise. Stable votes are not counted, only raise and drop.</p>
+    <div class="tools">
+      <label class="search"><div>
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="svq" type="search" placeholder="Search shiny units..." autocomplete="off">
+      </div></label>
+    </div>
+    <div id="svgrid"></div>
+  </section>
+
+  <section class="panel page" id="page-calculator">
+    <h1>Value Calculator</h1>
+    <div class="csides" id="csides"></div>
+  </section>
+
+  <section class="panel page" id="page-inventory">
+    <h1>Inventory</h1>
+    <div id="invbody"></div>
+  </section>
+
+  <section class="panel page" id="page-trading">
+    <h1>Trading</h1>
+    <div id="tradebody"></div>
+  </section>
+</div>
+
+<div class="dock" id="dock">
+  <div class="dock-top">
+    <label class="search small"><div>
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="dq" type="search" placeholder="Search units..." autocomplete="off">
+    </div></label>
+    <div class="dsel" id="dsel"></div>
+    <div class="amt">Amount
+      <button id="amtDec" aria-label="Lower amount">-</button>
+      <input id="amt" type="number" min="1" max="999" value="1" inputmode="numeric">
+      <button id="amtInc" aria-label="Raise amount">+</button>
+    </div>
+    <button class="dbtn give" id="addOffer">Add to Offer</button>
+    <button class="dbtn recv" id="addRecv">Add to Receive</button>
+  </div>
+  <div class="filters dfilters" id="dfilters"></div>
+  <div class="strip" id="strip"></div>
+</div>
+
+<div id="modal"></div>
+
+<aside class="side" id="side">
+  <button class="side-tab" id="sideTab" aria-expanded="false">Value Changes</button>
+  <div class="side-in"><h2>Value Changes</h2><div id="changes"></div></div>
+</aside>
+<script>
+/* 1 UTTV = 100 value, 1 Upgraded Raid Key = 1 value */
+const UTTV = 100;
+const UTTV_IMG = "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029463/uttv.webp";
+
+/* short link for the Shiny images below */
+const CL = "https://res.cloudinary.com/byjdyqnb/image/upload/";
+
+/* ---------- RARITIES: add or recolor here. Order = low to high. ---------- */
+const RARITIES = {
+  common:    "#ffffff",
+  uncommon:  "#7bd83a",
+  rare:      "#5cc8ff",
+  epic:      "#a24bff",
+  legendary: "#ffc21a",
+  mythic:    "#ff2b3d",
+  secret:    "#4b16a8",   /* deep purple like the reference */
+  unobtainable: "#000000",
+  shiny:     "#c8a2ff",   /* outline is an animated rainbow */
+  item:      "#9aa7b4"
+};
+
+/* ---------- DATA: { name, price, demand, imageUrl } -- change any value by hand ----------
+   Shiny units are in the "shiny" list at the bottom, so you can edit them like every other unit. */
+
+const data = {
+  epic: [
+    { name: "Golden Scientist TV", price: 35, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028657/golden_scientist.webp" },
+    { name: "Scientist TV", price: 8, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029958/scientist_tv.webp" },
+    { name: "Carrot Farmer Camera", price: 0.5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115433/carrot_camera_guy.png" },
+    { name: "Toxic Camera", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789474024/toxic_camera_guy.png" },
+    { name: "Captain Camera", price: 1, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115433/captain_camera.png" }
+  ],
+  legendary: [
+    { name: "Speaker Mortar", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115444/mortar.png" },
+    { name: "Samurai Speaker", price: 0.35, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115449/Samurai_speaker_guy_Gourd.png" },
+    { name: "Samurai Speaker (gourd)", price: 0.5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115449/Samurai_speaker_guy_Gourd.png" },
+    { name: "Hero Speaker", price: 13, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029956/hero.webp" },
+    { name: "Golden Disabler Camera", price: 35, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028652/golden_disabler.webp" },
+    { name: "Golden Crusher Camera", price: 7, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028643/golden_crusher.webp" },
+    { name: "Golden Buzzsaw Camera", price: 6, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028639/golden_saw.webp" },
+    { name: "Golden Mace Camera", price: 5, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028632/golden_mace.webp" },
+    { name: "Crusher Camera", price: 4.4, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115437/crusher.png" },
+    { name: "Commander Camera", price: 6, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115436/commander.png" },
+    { name: "Mace Camera", price: 0.5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115443/mace.png" },
+    { name: "Golden Camera Toilet", price: 0.5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115440/Golden_toilet_camera_guy.png" }
+  ],
+  mythic: [
+    { name: "Diamond Camera Toilet", price: 135, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027871/diamond_toilet.webp" },
+    { name: "Upgraded Titan TV (UTTV)", price: 100, demand: 8, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029463/uttv.webp" },
+    { name: "Dave", price: 40, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029968/dave.webp" },
+    { name: "Golden Hero Speaker (revived)", price: 70, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028665/golden_hero.webp" },
+    { name: "Astro Titan Camera", price: 25, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029460/astro.webp" },
+    { name: "Large Red Laser Camera", price: 35, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029964/large_laser.webp" },
+    { name: "Overcharged Titan Speaker", price: 30, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029461/huts.webp" },
+    { name: "Golden Engineer Camera", price: 40, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028660/golden_engineer.webp" },
+    { name: "Infected Titan Speaker", price: 55, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789481761/infected.png" },
+    { name: "Toxic Titan Camera", price: 25, demand: 6, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029904/tutc.webp" },
+    { name: "Hero Speaker (revived)", price: 15, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115442/Hero_Revive.png" },
+    { name: "Glitch Camera", price: 11, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115440/Glitched_camera_guy.png" },
+    { name: "Bunny Racer Camera", price: 81, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027857/bunnyracer.webp" },
+    { name: "Bunny Racer Camera MK.2", price: 100, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027864/bunnyracermk.2.webp" },
+    { name: "Overcharged Titan Speaker (knife)", price: 225, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028277/overcharged_speaker_guy_Knife.webp" },
+    { name: "Chainsaw Titan Camera", price: 75, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028268/chainsaw_utc.webp" },
+    { name: "Samurai Camera", price: 0.5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115449/samurai_camera_guy.png" },
+    { name: "Samurai TV", price: 0.45, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115450/Samurai_Tv_Guy.png" },
+    { name: "Overcharged Mech Camera", price: 65, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/overcharged_mech.webp" },
+    { name: "CH4D Camera", price: 300, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115434/Ch4D.png" },
+    { name: "Titan Samurai (lower)", price: 40, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028286/samurai_titan_lower.webp" },
+    { name: "Titan Samurai (upper)", price: 60, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028300/samurai_titan_upper.webp" },
+    { name: "Titan Samurai (head)", price: 35, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028282/samurai_titan_head.webp" },
+    { name: "Dark Projector", price: 60, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/dark_projector.webp" },
+    { name: "Dark Projector (rental)", price: 82.5, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/dark_projector.webp" },
+    { name: "Enhanced Samurai TV", price: 0.55, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115450/Samurai_Tv_Guy.png" },
+    { name: "Enhanced Samurai Camera", price: 0.5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115449/samurai_camera_guy_Enhanced.png" },
+    { name: "Upgraded Titan Camera", price: 15, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029900/utc.webp" },
+    { name: "Upgraded Titan Speaker", price: 15, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029902/uts.webp" },
+    { name: "Saw Titan Camera", price: 17, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029898/saw_utc.webp" },
+    { name: "Speaker Woman (katana)", price: 12, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789481447/katana.png" },
+    { name: "Camera Woman 3.0", price: 5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115433/Camera_women_3.0.png" },
+    { name: "TV Woman (infernal)", price: 12, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115443/infernal.png" },
+    { name: "Red Laser Camera", price: 10, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029961/laser.webp" },
+    { name: "Engineer Camera", price: 12.5, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029955/engineer.webp" },
+    { name: "Titan Cinema", price: 10, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029897/cinema.webp" },
+    { name: "Frankengineer (shocked)", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115439/frankengineer.png" },
+    { name: "Frankengineer", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115439/frankengineer.png" },
+    { name: "Chief Scientist Camera (command)", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473451/chief_camera.webp" },
+    { name: "Titan TV", price: 4, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115453/Titan_Tv.png" },
+    { name: "Titan Speaker", price: 4, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115453/Titan_speaker.png" },
+    { name: "Titan Camera", price: 4, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115500/Titan_Camera.png" },
+    { name: "Pirate Speaker Woman (cannon)", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115446/Pirate.png" },
+    { name: "Prototype Camera Toilet", price: 5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789483974/prototyle.png" }
+  ],
+  secret: [
+    { name: "Zombie Titan TV", price: 400, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025840/Zombie_Titan_Tv_man.webp" },
+    { name: "Zombie Titan TV (enraged)", price: 350, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025844/Zombie_Titan_Tv_man_Enraged.webp" },
+    { name: "Titan Samurai (final)", price: 300, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025806/Samurai_Final.webp" },
+    { name: "Slotman", price: 2840, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025732/Slotman.webp" },
+    { name: "Slotman (highroller)", price: 4400, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025726/Slotman_highRoller.webp" },
+    { name: "Energy TV Woman (scythe)", price: 1100, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025688/Scythe_Energy_Tv_Women.webp" },
+    { name: "Enhanced Energy TV", price: 1000, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027396/etv.png" },
+    { name: "Energy TV", price: 900, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027396/etv.png" },
+    { name: "Titan Drill", price: 650, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/f_auto,q_auto/Drill_man" },
+    { name: "Bomb Woman", price: 1800, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025489/Bombwomen.webp" },
+    { name: "Bomb Woman (nuclear)", price: 1900, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025566/bomb_women_Nuclear.webp" },
+    { name: "Clock Woman", price: 700, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025412/Clock_Women.webp" },
+    { name: "Clock Woman (future)", price: 1950, demand: 7, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/f_auto,q_auto/Clock_Women_future" }
+  ],
+  unobtainable: [
+    { name: "Titan Grill (full gas)", price: 4300, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025657/Titan_Grill_man_Full_Gas.webp" },
+    { name: "Titan Grill", price: 4950, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025615/Titan_Grill_man.webp" },
+    { name: "Grillmaster TV", price: 15, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789554920/Grill_Tv.webp" },
+    { name: "Grillmaster TV (chef)", price: 22, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/Chief.webp" },
+    { name: "Witch TV Woman", price: 9, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115459/Witch.png" },
+    { name: "Witch TV Woman (broom)", price: 10, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115459/Witch.png" },
+    { name: "Shackled Speaker (No Escape)", price: 10, demand: 2, imageUrl: "https://res.cloudinary.com/rkxclrso/image/upload/v1789572222/Shackled_Speakerman_No_Escape.png" },
+    { name: "Shackled Speaker", price: 7, demand: 1, imageUrl: "https://res.cloudinary.com/rkxclrso/image/upload/v1789572551/Shackled_Speakerman.png" },
+    { name: "Wave Ninja Camera", price: 9, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473453/surfer.webp" },
+    { name: "Wave Ninja Camera (ripples)", price: 10, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473453/surfer.webp" },
+    { name: "Beach Speaker", price: 5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115433/beach_speaker_guy.png" },
+    { name: "Moyai", price: 200, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/moyai.webp" },
+    { name: "Tub Engineer Camera", price: 2.5, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115432/atomic.png" },
+    { name: "Neko (fallen)", price: 1360, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027722/Neko_Tv_Fallen.webp" },
+    { name: "Neko TV", price: 135, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027734/Nekotv.webp" },
+    { name: "Titan Sandcastle (Fortified)", price: 90, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028264/sandcastle_fortified.webp" },
+    { name: "Titan Sandcastle", price: 80, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028258/sandcastle.webp" },
+    { name: "Tub Engineer Camera (atomic)", price: 7.5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115432/atomic.png" },
+    { name: "Radiant Singularity", price: 330, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/Radiant.webp" },
+    { name: "Dark Singularity", price: 15, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115437/dark_singularity.png" }
+  ],
+  item: [
+    { name: "Zombie Pass", price: 50, demand: 1, imageUrl: "https://res.cloudinary.com/rkxclrso/image/upload/v1789616583/Zombie_Pass.png" },
+    { name: "Summer Pass", price: 55, demand: 1, imageUrl: "https://res.cloudinary.com/rkxclrso/image/upload/v1789616575/Summer_Pass.png" },
+    { name: "Summer Key", price: 2.5, demand: 1, imageUrl: "https://res.cloudinary.com/rkxclrso/image/upload/v1789616179/Summer_Key.png" },
+    { name: "Eggshell", price: 1, demand: 2, imageUrl: "https://res.cloudinary.com/rkxclrso/image/upload/f_auto,q_auto/Egg_Shell" },
+    { name: "Parasite", price: 70, demand: 1, imageUrl: "https://res.cloudinary.com/rkxclrso/image/upload/f_auto,q_auto/Parasite" },
+    { name: "Supply Override Chip", price: 5, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115436/Chip.webp" },
+    { name: "Torii Gate", price: 8, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789483460/Toriigate.webp" },
+    { name: "Supply Crate BluePrint", price: 12.5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789555294/blueprint.png" },
+    { name: "Detonator", price: 90, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789030006/Detonator.webp" },
+    { name: "Fortune Wheel", price: 1000, demand: 2, imageUrl: "https://i.postimg.cc/XqRtCpRC/Snimka-zaslona-2026-05-29-135034.png" },
+    { name: "Samurai Pass", price: 40, demand: 4, imageUrl: "https://i.postimg.cc/wBct4rgs/image-99.webp" },
+    { name: "Neko Dance", price: 100, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789480684/nekodance.webp" },
+    { name: "Black Market VIP Token", price: 45, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789480969/blackvip.webp" },
+    { name: "Energy Blade", price: 85.5, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115439/Energy_Blade.webp" },
+    { name: "Doom Blade", price: 1200, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789030010/Doomblade.webp" },
+    { name: "Chainsaw Arm", price: 3, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115435/Chainsaw_arm.webp" },
+    { name: "Crimson Dagger", price: 25, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115437/crimson_dagger.png" },
+    { name: "Overcharged Axe", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115446/Overcharged_axe.webp" },
+    { name: "Metal Crest", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115442/helmet.webp" },
+    { name: "Cobalt Katana", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115450/Samurai_sword.webp" },
+    { name: "Gourd", price: 0.25, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115441/Gourd.webp" },
+    { name: "Titanium Frame", price: 12, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115453/Titanium_frame.webp" },
+    { name: "Glitch Core", price: 15, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789112234/Glitched_Core.png" },
+    { name: "Chain Link", price: 0.75, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115434/chain_link.png" },
+    { name: "Gas Can", price: 0.2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115440/Gas_can.webp" },
+    { name: "Samurai Plating", price: 0.01, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789499992/Samurai_Plating.webp" },
+    { name: "Black Market Key", price: 1.5, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115433/black_market_key.webp" },
+    { name: "Chainsword", price: 7, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115435/Chainsword.webp" },
+    { name: "Gambler Dance Emote", price: 55, demand: 1, imageUrl: "https://i.ibb.co/vFzSj2N/Skrinsot-05-01-2026-173655.png" },
+    { name: "Surfer Emote", price: 10, demand: 1, imageUrl: "https://i.ibb.co/JWGTRxH4/Skrinsot-11-01-2026-192339.png" },
+    { name: "Ice Cream Cart Emote", price: 2, demand: 1, imageUrl: "https://i.ibb.co/BK6JwCFk/Skrinsot-11-01-2026-195042.png" },
+    { name: "Coconut Launch Emote", price: 40, demand: 1, imageUrl: "https://i.ibb.co/rRxwT2vB/Skrinsot-11-01-2026-192312.png" },
+    { name: "Overcharged Blaster", price: 12, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115446/Overcharged_blaster.webp" },
+    { name: "Hextech Arm", price: 3, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115443/Hextecharm.webp" },
+    { name: "The Honored One Emote", price: 17, demand: 1, imageUrl: "https://i.ibb.co/h1Z9YxVS/Skrinsot-05-01-2026-173615.png" },
+    { name: "x2 Coins Token", price: 30, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789480969/coins.webp" },
+    { name: "Ultra Lucky Token", price: 30, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789480970/ultra.webp" },
+    { name: "VIP Token", price: 20, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789480970/vip.webp" },
+    { name: "x2 Speed Token", price: 25, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789480968/2x.webp" },
+    { name: "Lucky Token", price: 15, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789481108/lucky.webp" },
+    { name: "Shell Trophy", price: 40, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789483458/shelltrophe.webp" },
+    { name: "Hot Coal", price: 70, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115435/Charcoal.webp" },
+    { name: "Haunted Branch", price: 12, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789483452/branch.webp" },
+    { name: "Take The L Emote", price: 10, demand: 1, imageUrl: "https://i.ibb.co/XkSWPKJ3/Skrinsot-05-01-2026-173636.png" },
+    { name: "+300 Storage Token", price: 15, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789481111/300.webp" },
+    { name: "Hammer", price: 8.1, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115454/Titan_s_hammer.webp" },
+    { name: "Katana", price: 10, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789481612/katana_Item.webp" },
+    { name: "Champion Trophy", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115457/Trophy.webp" },
+    { name: "Photon Grenade", price: 8, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115446/Photon_Grenade.webp" },
+    { name: "Upgraded Blaster", price: 10.8, demand: 6, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115454/Titan_s_blaster.webp" },
+    { name: "Glitch Mainframe", price: 3, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115440/Glitched_Frame.webp" },
+    { name: "Toxic Barrel", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115455/toxic_barrel.webp" },
+    { name: "Titan's Speaker", price: 7.2, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115454/Titan_s_speaker.webp" },
+    { name: "Cannon", price: 0.33, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115433/cannon.webp" },
+    { name: "Charged Screw", price: 0.33, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115435/Charged_screw.webp" },
+    { name: "Blood Bag", price: 0.25, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115433/Bloodbag.webp" },
+    { name: "Zombie Tooth", price: 0.01, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789499992/Zombie_Tooth.webp" },
+    { name: "Chef's Hat", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789480681/hat.webp" },
+    { name: "Atomic Bomb", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115432/Atomic_Bomb.png" },
+    { name: "Magical Broom", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115433/broom.png" },
+    { name: "Surfboard", price: 3, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115451/surfboard.png" },
+    { name: "Chains", price: 0.5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115434/Chain.webp" },
+    { name: "Disabler Gun", price: 0.25, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115437/Disablers_gun.webp" },
+    { name: "Orbital Drone", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115445/orbital_laser.webp" },
+    { name: "Upgraded Raid Key", price: 1, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115457/Upgraded_raid_key.png" },
+    { name: "Gold Bar", price: 1.65, demand: 6, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115440/Gold_bar.png" },
+    { name: "Mace", price: 0.5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789483707/Mace_ITem.webp" },
+    { name: "Titan's Core", price: 4, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115452/Titan_core.webp" },
+    { name: "Plunger Potion", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115447/Plunger_potion.png" },
+    { name: "Shiny Potion", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115450/shiny_potion.webp" },
+    { name: "Reinforced Plating", price: 0.5, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115448/Reinforced_metal_plates.webp" },
+    { name: "Raid Key", price: 0.5, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789483456/Raidkey.webp" },
+    { name: "Weapon Key", price: 0.5, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115458/Weapons_keys.webp" },
+    { name: "Metal Plating", price: 0.1, demand: 8, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789483455/metal.webp" },
+    { name: "Charged Battery", price: 0.05, demand: 8, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789483451/battery.png" },
+    { name: "Fuel Cell", price: 0.03, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789499992/Fuel_Cell.webp" },
+    { name: "Screw", price: 0.15, demand: 8, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789483457/screw.png" },
+    { name: "Red Flag", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115448/red_flag.png" },
+    { name: "Zombie Key", price: 0.35, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115459/Zombie_key.webp" },
+    { name: "Crate Luck Potion", price: 40.5, demand: 1, imageUrl: "https://i.postimg.cc/zGJ2fn8f/adfas.webp" }
+  ],
+  /* SHINY UNITS: edit price / demand by hand like any other unit. In the All tab they always sit below Items, A to Z. */
+  shiny: [
+    { name: "Shiny Astro Titan Camera", price: 40, demand: 1, imageUrl: CL + "v1789029460/astro.webp" },
+    { name: "Shiny Beach Speaker", price: 10, demand: 1, imageUrl: CL + "v1789115433/beach_speaker_guy.png" },
+    { name: "Shiny Bomb Woman", price: 2800, demand: 1, imageUrl: CL + "v1789025489/Bombwomen.webp" },
+    { name: "Shiny Bomb Woman (nuclear)", price: 3200, demand: 3, imageUrl: CL + "v1789025566/bomb_women_Nuclear.webp" },
+    { name: "Shiny Bunny Racer Camera", price: 90, demand: 1, imageUrl: CL + "v1789027857/bunnyracer.webp" },
+    { name: "Shiny Bunny Racer Camera MK.2", price: 200, demand: 4, imageUrl: CL + "v1789027864/bunnyracermk.2.webp" },
+    { name: "Shiny Camera Woman 3.0", price: 10, demand: 1, imageUrl: CL + "v1789115433/Camera_women_3.0.png" },
+    { name: "Shiny Captain Camera", price: 2, demand: 1, imageUrl: CL + "v1789115433/captain_camera.png" },
+    { name: "Shiny Carrot Farmer Camera", price: 1, demand: 1, imageUrl: CL + "v1789115433/carrot_camera_guy.png" },
+    { name: "Shiny CH4D Camera", price: 600, demand: 1, imageUrl: CL + "v1789115434/Ch4D.png" },
+    { name: "Shiny Chainsaw Titan Camera", price: 150, demand: 2, imageUrl: CL + "v1789028268/chainsaw_utc.webp" },
+    { name: "Shiny Chief Scientist Camera (command)", price: 2, demand: 1, imageUrl: CL + "v1789473451/chief_camera.webp" },
+    { name: "Shiny Clock Woman", price: 1200, demand: 1, imageUrl: CL + "v1789025412/Clock_Women.webp" },
+    { name: "Shiny Clock Woman (future)", price: 4000, demand: 1, imageUrl: CL + "f_auto,q_auto/Clock_Women_future" },
+    { name: "Shiny Commander Camera", price: 12, demand: 4, imageUrl: CL + "v1789115436/commander.png" },
+    { name: "Shiny Dark Projector", price: 120, demand: 5, imageUrl: CL + "v1789473452/dark_projector.webp" },
+    { name: "Shiny Dark Projector (rental)", price: 200, demand: 5, imageUrl: CL + "v1789473452/dark_projector.webp" },
+    { name: "Shiny Dark Singularity", price: 30, demand: 1, imageUrl: CL + "v1789115437/dark_singularity.png" },
+    { name: "Shiny Dark Speaker 2.0", price: 1, demand: 1, imageUrl: CL + "v1789484052/dark_speaker_spear.png" },
+    { name: "Shiny Dark Speaker 2.0 (spear)", price: 2, demand: 1, imageUrl: CL + "v1789484052/dark_speaker_spear.png" },
+    { name: "Shiny Dave", price: 90, demand: 1, imageUrl: CL + "v1789029968/dave.webp" },
+    { name: "Shiny Diamond Camera Toilet", price: 200, demand: 1, imageUrl: CL + "v1789027871/diamond_toilet.webp" },
+    { name: "Shiny Energy TV", price: 1400, demand: 3, imageUrl: CL + "v1789027396/etv.png" },
+    { name: "Shiny Energy TV Woman (scythe)", price: 1600, demand: 1, imageUrl: CL + "v1789025688/Scythe_Energy_Tv_Women.webp" },
+    { name: "Shiny Engineer Camera", price: 25, demand: 3, imageUrl: CL + "v1789029955/engineer.webp" },
+    { name: "Shiny Enhanced Energy TV", price: 1500, demand: 1, imageUrl: CL + "v1789027396/etv.png" },
+    { name: "Shiny Enhanced Samurai Camera", price: 1, demand: 1, imageUrl: CL + "v1789115449/samurai_camera_guy_Enhanced.png" },
+    { name: "Shiny Enhanced Samurai TV", price: 1, demand: 1, imageUrl: CL + "v1789115450/Samurai_Tv_Guy.png" },
+    { name: "Shiny Frankengineer", price: 2, demand: 1, imageUrl: CL + "v1789115439/frankengineer.png" },
+    { name: "Shiny Frankengineer (shocked)", price: 4, demand: 1, imageUrl: CL + "v1789115439/frankengineer.png" },
+    { name: "Shiny Glitch Camera", price: 20, demand: 1, imageUrl: CL + "v1789115440/Glitched_camera_guy.png" },
+    { name: "Shiny Golden Buzzsaw Camera", price: 12, demand: 1, imageUrl: CL + "v1789028639/golden_saw.webp" },
+    { name: "Shiny Golden Crusher Camera", price: 40, demand: 1, imageUrl: CL + "v1789028643/golden_crusher.webp" },
+    { name: "Shiny Golden Disabler Camera", price: 100, demand: 1, imageUrl: CL + "v1789028652/golden_disabler.webp" },
+    { name: "Shiny Golden Engineer Camera", price: 120, demand: 5, imageUrl: CL + "v1789028660/golden_engineer.webp" },
+    { name: "Shiny Golden Hero Speaker (revived)", price: 150, demand: 6, imageUrl: CL + "v1789028665/golden_hero.webp" },
+    { name: "Shiny Golden Mace Camera", price: 10, demand: 2, imageUrl: CL + "v1789028632/golden_mace.webp" },
+    { name: "Shiny Golden Scientist TV", price: 200, demand: 3, imageUrl: CL + "v1789028657/golden_scientist.webp" },
+    { name: "Shiny Grillmaster TV", price: 30, demand: 1, imageUrl: CL + "v1789554920/Grill_Tv.webp" },
+    { name: "Shiny Grillmaster TV (chef)", price: 44, demand: 2, imageUrl: CL + "v1789473452/Chief.webp" },
+    { name: "Shiny Hero Speaker", price: 26, demand: 1, imageUrl: CL + "v1789029956/hero.webp" },
+    { name: "Shiny Hero Speaker (revived)", price: 30, demand: 1, imageUrl: CL + "v1789115442/Hero_Revive.png" },
+    { name: "Shiny Infected Titan Speaker", price: 110, demand: 5, imageUrl: CL + "v1789481761/infected.png" },
+    { name: "Shiny Large Red Laser Camera", price: 70, demand: 1, imageUrl: CL + "v1789029964/large_laser.webp" },
+    { name: "Shiny Moyai", price: 1750, demand: 6, imageUrl: CL + "v1789473452/moyai.webp" },
+    { name: "Shiny Neko TV", price: 270, demand: 1, imageUrl: CL + "v1789027734/Nekotv.webp" },
+    { name: "Shiny Neko TV (fallen)", price: 2520, demand: 1, imageUrl: CL + "v1789027722/Neko_Tv_Fallen.webp" },
+    { name: "Shiny Overcharged Mech Camera", price: 130, demand: 2, imageUrl: CL + "v1789473452/overcharged_mech.webp" },
+    { name: "Shiny Overcharged Titan Speaker", price: 50, demand: 2, imageUrl: CL + "v1789029461/huts.webp" },
+    { name: "Shiny Overcharged Titan Speaker (knife)", price: 500, demand: 4, imageUrl: CL + "v1789028277/overcharged_speaker_guy_Knife.webp" },
+    { name: "Shiny Overclocked Signed Construction Camera", price: 9999, demand: 1, imageUrl: CL + "v1789499992/Construction_Camera.webp" },
+    { name: "Shiny Pirate Speaker Woman (cannon)", price: 2, demand: 1, imageUrl: CL + "v1789115446/Pirate.png" },
+    { name: "Shiny Prototype Camera Toilet", price: 20, demand: 1, imageUrl: CL + "v1789484053/Prototype.png" },
+    { name: "Shiny Radiant Singularity", price: 1000, demand: 1, imageUrl: CL + "v1789473452/Radiant.webp" },
+    { name: "Shiny Red Laser Camera", price: 20, demand: 1, imageUrl: CL + "v1789029961/laser.webp" },
+    { name: "Shiny Samurai Camera", price: 1, demand: 1, imageUrl: CL + "v1789115449/samurai_camera_guy.png" },
+    { name: "Shiny Samurai Speaker", price: 0.7, demand: 1, imageUrl: CL + "v1789115449/Samurai_speaker_guy_Gourd.png" },
+    { name: "Shiny Samurai Speaker (gourd)", price: 1, demand: 2, imageUrl: CL + "v1789115449/Samurai_speaker_guy_Gourd.png" },
+    { name: "Shiny Samurai TV", price: 1, demand: 1, imageUrl: CL + "v1789115450/Samurai_Tv_Guy.png" },
+    { name: "Shiny Saw Titan Camera", price: 40, demand: 1, imageUrl: CL + "v1789029898/saw_utc.webp" },
+    { name: "Shiny Scientist TV", price: 8, demand: 1, imageUrl: CL + "v1789029958/scientist_tv.webp" },
+    { name: "Shiny Slotman", price: 3500, demand: 1, imageUrl: CL + "v1789025732/Slotman.webp" },
+    { name: "Shiny Slotman (highroller)", price: 7500, demand: 4, imageUrl: CL + "v1789025726/Slotman_highRoller.webp" },
+    { name: "Shiny Speaker Mortar", price: 2, demand: 1, imageUrl: CL + "v1789115444/mortar.png" },
+    { name: "Shiny Speaker Woman (katana)", price: 24, demand: 5, imageUrl: CL + "v1789481447/katana.png" },
+    { name: "Shiny Titan Camera", price: 20, demand: 5, imageUrl: CL + "v1789115500/Titan_Camera.png" },
+    { name: "Shiny Titan Cinema", price: 20, demand: 1, imageUrl: CL + "v1789029897/cinema.webp" },
+    { name: "Shiny Titan Drill", price: 1000, demand: 1, imageUrl: CL + "f_auto,q_auto/Drill_man" },
+    { name: "Shiny Titan Grill", price: 7000, demand: 4, imageUrl: CL + "v1789025615/Titan_Grill_man.webp" },
+    { name: "Shiny Titan Grill (full gas)", price: 6500, demand: 5, imageUrl: CL + "v1789025657/Titan_Grill_man_Full_Gas.webp" },
+    { name: "Shiny Titan Samurai (final)", price: 750, demand: 1, imageUrl: CL + "v1789025806/Samurai_Final.webp" },
+    { name: "Shiny Titan Samurai (head)", price: 40, demand: 1, imageUrl: CL + "v1789028282/samurai_titan_head.webp" },
+    { name: "Shiny Titan Samurai (lower)", price: 80, demand: 1, imageUrl: CL + "v1789028286/samurai_titan_lower.webp" },
+    { name: "Shiny Titan Samurai (upper)", price: 100, demand: 1, imageUrl: CL + "v1789028300/samurai_titan_upper.webp" },
+    { name: "Shiny Titan Sandcastle", price: 160, demand: 1, imageUrl: CL + "v1789028258/sandcastle.webp" },
+    { name: "Shiny Titan Sandcastle (fortified)", price: 180, demand: 4, imageUrl: CL + "v1789028264/sandcastle_fortified.webp" },
+    { name: "Shiny Titan Speaker", price: 20, demand: 5, imageUrl: CL + "v1789115453/Titan_speaker.png" },
+    { name: "Shiny Titan TV", price: 20, demand: 5, imageUrl: CL + "v1789115453/Titan_Tv.png" },
+    { name: "Shiny Toxic Titan Camera", price: 40, demand: 5, imageUrl: CL + "v1789029904/tutc.webp" },
+    { name: "Shiny Tub Engineer Camera (atomic)", price: 15, demand: 1, imageUrl: CL + "v1789115432/atomic.png" },
+    { name: "Shiny TV Woman (infernal)", price: 30, demand: 3, imageUrl: CL + "v1789115443/infernal.png" },
+    { name: "Shiny Upgraded Titan Camera", price: 40, demand: 4, imageUrl: CL + "v1789029900/utc.webp" },
+    { name: "Shiny Upgraded Titan Speaker", price: 20, demand: 4, imageUrl: CL + "v1789029902/uts.webp" },
+    { name: "Shiny Upgraded Titan TV", price: 180, demand: 3, imageUrl: CL + "v1789029463/uttv.webp" },
+    { name: "Shiny Witch Tv", price: 18, demand: 1, imageUrl: "https://res.cloudinary.com/rkxclrso/image/upload/v1791948499/Witch_Tv.png" },
+    { name: "Shiny Witch Tv Broom", price: 20, demand: 1, imageUrl: "https://res.cloudinary.com/rkxclrso/image/upload/v1791948490/Witch_Tv_Evo.png" },
+    { name: "Shiny Zombie Titan TV", price: 800, demand: 1, imageUrl: CL + "v1789025840/Zombie_Titan_Tv_man.webp" },
+    { name: "Shiny Zombie Titan TV (enraged)", price: 700, demand: 3, imageUrl: CL + "v1789025844/Zombie_Titan_Tv_man_Enraged.webp" }
+  ]
+};
+
+/* ---------- build the list ---------- */
+const rank = Object.keys(RARITIES);
+const all = [];
+for (const r in data) data[r].forEach(({ name, price, demand, imageUrl }) => {
+  all.push({ name, price, demand, rarity: r, imageUrl: imageUrl || "" });
+});
+
+/* rarity tabs: [rarity key, label] */
+const FILTERS = [["all","All"],["item","Items"],["secret","Secret"],["mythic","Mythical"],["legendary","Legendary"],["epic","Epic"],["shiny","Shiny"]];
+let filter = "all";
+const filtersEl = document.getElementById("filters");
+filtersEl.innerHTML = FILTERS.map(([k, label]) =>
+  `<button data-f="${k}" class="${k === "all" ? "on" : ""}" style="--fc:${k === "all" ? "#2ab8f0" : RARITIES[k]}">${label}</button>`).join("");
+filtersEl.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  filter = b.dataset.f;
+  filtersEl.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+const grid = document.getElementById("grid");
+const q = document.getElementById("q");
+const sortEl = document.getElementById("sort");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+function render() {
+  const term = q.value.trim().toLowerCase();
+  let list = all.filter(u => (filter === "all" || u.rarity === filter) && (!term || u.name.toLowerCase().includes(term) || u.rarity.includes(term)));
+  const s = sortEl.value;
+  const byChosenSort = (a, b) =>
+    s === "price-desc" ? b.price - a.price :
+    s === "price-asc" ? a.price - b.price :
+    s === "demand-desc" ? b.demand - a.demand :
+    s === "rarity-desc" ? rank.indexOf(b.rarity) - rank.indexOf(a.rarity) :
+    a.name.localeCompare(b.name);
+
+  if (filter === "all") {
+    /* All tab: everything else follows the Sort dropdown, then the Shiny units sit below Items, A to Z */
+    const main  = list.filter(u => u.rarity !== "shiny").sort(byChosenSort);
+    const shiny = list.filter(u => u.rarity === "shiny").sort((a, b) => a.name.localeCompare(b.name));
+    list = main.concat(shiny);
+  } else {
+    list.sort(byChosenSort);
+  }
+
+  grid.innerHTML = list.length ? list.map(u => `
+    <div class="card ${u.rarity}" data-name="${esc(u.name)}" style="--c:${RARITIES[u.rarity]}"><div class="edge"><div class="in">
+      <div class="imgbox"><img src="${esc(u.imageUrl)}" alt="" loading="lazy"></div>
+      <div class="name">${esc(u.name)}</div>
+      <div class="pill rar">${cap(u.rarity)}</div>
+      <div class="pill">Value: ${u.price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
+      <div class="pill uttv"><img src="${UTTV_IMG}" alt="">UTTVs: ${(u.price / UTTV).toFixed(2)}</div>
+      <div class="pill dem">Demand: ${Number(u.demand).toFixed(1)} /10</div>
+      <button class="vote" data-go="votes">Vote for Value Change</button>
+    </div></div></div>`).join("") : `<p class="empty">Nothing matches that search.</p>`;
+}
+q.addEventListener("input", render);
+sortEl.addEventListener("change", render);
+
+/* ---------- pages ---------- */
+function show(page) {
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "page-" + page));
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.page === page));
+  document.body.classList.toggle("calc-on", page === "calculator");
+  scrollTo({ top: 0 });
+  if (typeof onPageShow === "function") onPageShow(page);
+}
+document.getElementById("nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.page); });
+grid.addEventListener("click", e => {
+  const b = e.target.closest(".vote");
+  if (!b) return;
+  const card = b.closest(".card"), isShiny = card.classList.contains("shiny");
+  (isShiny ? svq : vq).value = card.dataset.name;   /* jump to that unit on the Votes or Shiny Votes page */
+  renderVotes();
+  show(isShiny ? "shinyvotes" : "votes");
+});
+
+render();
+
+/* ---------- VOTES ----------
+   VOTE_COUNTS = the totals everyone has cast, e.g. "Slotman": { raise: 120, stable: 30, drop: 80 }
+   A player's own pick is saved in their browser and added on top of these totals.
+
+   CHANGES = what the Value Changes side panel shows. One block per date, NEWEST FIRST.
+   To add a new round, copy a block, paste it at the TOP of the list, and change the date and the values:
+   { date: "December 25, 2026", changes: [ { name: "Slotman", from: 2940, to: 3000 } ] } */
+const VOTE_COUNTS = {};
+/* BLACKLIST: units that cannot be voted on. { "Unit name": "text shown on the card" }
+   Delete a line to allow voting on that unit again. */
+const BLACKLIST = {
+  "Hextech Arm": "Too many exist. Blacklisted from voting. Value stopped at 3.",
+  "Reinforced Plating": "Too many exist. Blacklisted from voting. Value stopped at 0.5."
+};
+const CHANGES = [
+  { date: "December 17, 2026", changes: [
+    { name: "Slotman (highroller)", from: 4500, to: 4400 },
+    { name: "Zombie Titan TV (enraged)", from: 400, to: 350 },
+    { name: "Titan Drill", from: 700, to: 650 },
+    { name: "Titan Samurai (final)", from: 360, to: 300 },
+    { name: "Bomb Woman (nuclear)", from: 2000, to: 1900 },
+    { name: "Slotman", from: 2940, to: 2840 },
+    { name: "Astro Titan Camera", from: 20, to: 25 },
+    { name: "Zombie Titan TV", from: 450, to: 400 },
+    { name: "Titan Grill (full gas)", from: 4500, to: 4300 },
+    { name: "Titanium Frame", from: 10, to: 12 },
+    { name: "Infected Titan Speaker", from: 50, to: 55 },
+    { name: "CH4D Camera", from: 400, to: 300 },
+    { name: "Energy TV Woman (scythe)", from: 1000, to: 1100 },
+    { name: "Enhanced Energy TV", from: 900, to: 1000 },
+    { name: "Parasite", from: 65, to: 70 },
+    { name: "Chainsword", from: 4, to: 7 },
+    { name: "Overcharged Blaster", from: 10, to: 12 },
+    { name: "Overcharged Titan Speaker", from: 25, to: 30 },
+    { name: "Overcharged Titan Speaker (knife)", from: 200, to: 225 },
+    { name: "Titan Samurai (upper)", from: 65, to: 60 },
+    { name: "Clock Woman (future)", from: 1900, to: 1950 },
+    { name: "Gold Bar", from: 1.5, to: 1.65 },
+    { name: "Crate Luck Potion", from: 45, to: 40.5 },
+    { name: "Golden Scientist TV", from: 30, to: 35 },
+    { name: "Golden Disabler Camera", from: 30, to: 35 },
+    { name: "Crusher Camera", from: 4, to: 4.4 },
+    { name: "Toxic Titan Camera", from: 20, to: 25 },
+    { name: "Glitch Camera", from: 10, to: 11 },
+    { name: "Bunny Racer Camera", from: 90, to: 81 },
+    { name: "Samurai TV", from: 0.5, to: 0.45 },
+    { name: "Dark Projector (rental)", from: 75, to: 82.5 },
+    { name: "Enhanced Samurai TV", from: 0.5, to: 0.55 },
+    { name: "Energy TV", from: 800, to: 900 },
+    { name: "Bomb Woman", from: 1850, to: 1800 },
+    { name: "Clock Woman", from: 600, to: 700 },
+    { name: "Titan Grill", from: 5000, to: 4950 },
+    { name: "Neko (fallen)", from: 1260, to: 1360 },
+    { name: "Radiant Singularity", from: 300, to: 330 },
+    { name: "Energy Blade", from: 95, to: 85.5 },
+    { name: "Hammer", from: 9, to: 8.1 },
+    { name: "Upgraded Blaster", from: 12, to: 10.8 },
+    { name: "Titan's Speaker", from: 8, to: 7.2 }
+  ] },
+  { date: "December 11, 2026", changes: [
+    { name: "Titan Grill (full gas)", from: 5220, to: 4500 },
+    { name: "Titan Grill", from: 5670, to: 5000 },
+    { name: "Slotman (highroller)", from: 3870, to: 4500 },
+    { name: "Bomb Woman (nuclear)", from: 1890, to: 2000 },
+    { name: "Bomb Woman", from: 1710, to: 1850 },
+    { name: "Clock Woman (future)", from: 1710, to: 1900 },
+    { name: "Slotman", from: 2790, to: 2940 },
+    { name: "Shiny Radiant Singularity", from: 900, to: 1050 },
+    { name: "Shiny Overclocked Signed Construction Camera", from: 157.5, to: 173.25 },
+    { name: "Grillmaster TV (chef)", from: 20, to: 22 },
+    { name: "Shiny Grillmaster TV (chef)", from: 40, to: 44 },
+    { name: "Shiny Moyai", from: 1800, to: 1750 },
+    { name: "Shiny Diamond Camera Toilet", from: 270, to: 243 }
+  ] }
+];
+/* Optional: link to a .json file with the live totals, e.g. "votes.json" in your repo:
+   { "Slotman": { "raise": 120, "stable": 30, "drop": 80 } }
+   When set, the page reloads it every minute. */
+/* GLOBAL VOTES (Firebase Realtime Database): paste your database URL here, e.g.
+   "https://your-project-default-rtdb.firebaseio.com"  (no slash at the end).
+   Empty = votes stay local to each browser (or use VOTES_URL below). */
+const FIREBASE_URL = "https://global-votes-default-rtdb.firebaseio.com";
+const FB = FIREBASE_URL.replace(/\/+$/, "");
+let fbStatus = { state: FB ? "wait" : "off", at: null, msg: "" };
+const fbKey = n => n.replace(/[^A-Za-z0-9]+/g, "_");   /* Firebase keys cannot contain . $ # [ ] / */
+const VOTES_URL = "";
+async function loadVotes() {
+  if (FB) {
+    const info = roundInfo();
+    if (!info.started || sending.size) return;
+    try {
+      const res = await fetch(FB + "/votes/r" + info.round + ".json", { cache: "no-store" });
+      if (!res.ok) {
+        fbStatus = { state: "error", at: fbStatus.at, msg: "The database answered " + res.status + (res.status === 401 || res.status === 403 ? " (check the Firebase rules)." : ".") };
+        return;
+      }
+      const j = (await res.json()) || {};
+      Object.keys(VOTE_COUNTS).forEach(k => delete VOTE_COUNTS[k]);
+      all.forEach(u => {
+        const v = j[fbKey(u.name)];
+        if (v) VOTE_COUNTS[u.name] = { raise: v.raise || 0, stable: v.stable || 0, drop: v.drop || 0 };
+      });
+      fbStatus = { state: "live", at: new Date(), msg: "" };
+    } catch (e) {
+      fbStatus = { state: "error", at: fbStatus.at, msg: "Cannot reach the database. Check the FIREBASE_URL." };
+    }
+    return;
+  }
+  if (!VOTES_URL) return;
+  try {
+    const r = await fetch(VOTES_URL + "?t=" + Date.now());
+    if (!r.ok) return;
+    const j = await r.json();
+    Object.keys(VOTE_COUNTS).forEach(k => delete VOTE_COUNTS[k]);
+    Object.assign(VOTE_COUNTS, j);
+  } catch (e) {}
+}
+
+/* how much a unit moves when a vote decides it
+   above 500 value: rising = +1 UTTV, dropping = -0.5 UTTV
+   500 value and under: 10% of the unit's value either way */
+function moveAmount(value, up) {
+  if (value > 500) return up ? UTTV : UTTV / 2;
+  return value * 0.1;
+}
+
+/* ---------- VOTING ROUNDS ----------
+   Every 14 days: voting is OPEN for 7 days, then CLOSED for 7 days while the winners of the week are shown.
+   Values never change by themselves: you update them by hand in the data above.
+   ROUND_START = the moment the first voting week opens (UTC). Change it to move the schedule. */
+const ROUND_START = "2026-12-10T00:00:00Z";
+const DAY_MS = 86400000, OPEN_DAYS = 7, CYCLE_DAYS = 14;
+function roundInfo(now = Date.now()) {
+  const t = now - Date.parse(ROUND_START);
+  if (t < 0) return { started: false, open: false, round: -1, ms: -t };
+  const c = Math.floor(t / (CYCLE_DAYS * DAY_MS)), into = t - c * CYCLE_DAYS * DAY_MS;
+  return into < OPEN_DAYS * DAY_MS
+    ? { started: true, open: true, round: c, ms: OPEN_DAYS * DAY_MS - into }
+    : { started: true, open: false, round: c, ms: CYCLE_DAYS * DAY_MS - into };
+}
+function timeLeft(ms) {
+  const d = Math.floor(ms / DAY_MS), h = Math.floor(ms % DAY_MS / 3600000), m = Math.floor(ms % 3600000 / 60000);
+  return (d ? d + "d " : "") + h + "h " + m + "m";
+}
+/* a player's own picks are saved per round, so a new round starts with a clean slate */
+let loadedRound = null, mine = {};
+function syncRound() {
+  const r = roundInfo().round;
+  if (r === loadedRound) return;
+  loadedRound = r; mine = {};
+  try { mine = JSON.parse(localStorage.getItem("tftd-votes-r" + r) || "{}"); } catch (e) {}
+}
+syncRound();
+const vgrid = document.getElementById("vgrid");
+const vq = document.getElementById("vq");
+const svgrid = document.getElementById("svgrid");
+const svq = document.getElementById("svq");
+const fmt = n => Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 });
+
+function tally(name) {
+  const t = Object.assign({ raise: 0, stable: 0, drop: 0 }, VOTE_COUNTS[name]);
+  if (!FB && mine[name]) t[mine[name]]++;   /* with global votes the totals already include yours */
+  return t;
+}
+function outcome(u) {
+  const t = tally(u.name), n = t.raise + t.drop;
+  if (!n) return { pct: null, label: "No raise or drop votes yet", cls: "", extra: "" };
+  const r = Math.round(t.raise / n * 100), d = 100 - r;
+  if (r >= 48 && r <= 52) return { pct: r, label: "Tie: no change", cls: "", extra: "" };
+  const up = r >= 53, share = up ? r : d, amt = moveAmount(u.price, up);
+  const to = up ? u.price + amt : Math.max(0, u.price - amt);
+  return { pct: r, label: (up ? "Raise" : "Drop") + " at " + share + "%", cls: up ? "raise" : "drop",
+           extra: ": " + fmt(u.price) + " to " + fmt(to) };
+}
+
+/* ---------- vote sections ----------
+   Every unit and item with raise/drop votes is ranked by how many it has (stable votes are not counted).
+   Hot = the top HOT_SLOTS most voted, Basic = everyone else with votes, Avoided = 0 votes.
+   Normal units and Shiny units are ranked separately (Votes page and Shiny Votes page).
+   The ranking is rechecked every minute. */
+const HOT_SLOTS = 5;
+const SECTIONS = [
+  { key: "hot",     title: "This Week's Hot Votes",   sub: "The 5 most voted units right now. Checked again every 30 seconds." },
+  { key: "basic",   title: "This Week's Basic Votes", sub: "Everything else that has votes." },
+  { key: "avoided", title: "Avoided",                 sub: "0 votes." },
+  { key: "blacklisted", title: "Blacklisted",        sub: "These units can't be voted on." }
+];
+const act = name => { const t = tally(name); return t.raise + t.drop; };
+let placement = {}, voteRank = {};
+function refreshPlacement() {
+  placement = {}; voteRank = {};
+  all.forEach(u => placement[u.name] = BLACKLIST[u.name] ? "blacklisted" : "avoided");
+  [false, true].forEach(isShiny => {
+    all.filter(u => (u.rarity === "shiny") === isShiny && act(u.name) > 0 && !BLACKLIST[u.name])
+       .sort((x, y) => act(y.name) - act(x.name))
+       .forEach((u, i) => { placement[u.name] = i < HOT_SLOTS ? "hot" : "basic"; voteRank[u.name] = i; });
+  });
+}
+
+function voteCard(u) {
+  if (BLACKLIST[u.name]) return `<div class="card ${u.rarity}" data-name="${esc(u.name)}" style="--c:${RARITIES[u.rarity]}"><div class="edge"><div class="in">
+    <div class="imgbox"><img src="${esc(u.imageUrl)}" alt="" loading="lazy"></div>
+    <div class="name">${esc(u.name)}</div>
+    <div class="pill">Value: ${fmt(u.price)}</div>
+    <div class="blnote">${esc(BLACKLIST[u.name])}</div>
+  </div></div></div>`;
+  const o = outcome(u), t = tally(u.name), n = t.raise + t.drop, pick = mine[u.name];
+  const vOpen = roundInfo().open;
+  const btn = (k, txt) => `<button class="vb ${k}${pick === k ? " sel" : ""}" data-v="${k}"${vOpen ? "" : " disabled"}>${txt}</button>`;
+  return `<div class="card ${u.rarity}" data-name="${esc(u.name)}" style="--c:${RARITIES[u.rarity]}"><div class="edge"><div class="in">
+    <div class="imgbox"><img src="${esc(u.imageUrl)}" alt="" loading="lazy"></div>
+    <div class="name">${esc(u.name)}</div>
+    <div class="pill">Value: ${fmt(u.price)}</div>
+    <div class="vbar${n ? "" : " none"}"><i style="width:${o.pct === null ? 0 : o.pct}%"></i></div>
+    <div class="vtxt"><span class="r">Raise ${o.pct === null ? 0 : o.pct}%</span><span class="d">Drop ${o.pct === null ? 0 : 100 - o.pct}%</span></div>
+    <div class="res ${o.cls}">${o.label}</div>
+    <div class="vcount">${t.raise} raise · ${t.stable} stable · ${t.drop} drop</div>
+    <div class="vbtns">${btn("raise", "Vote Raise")}${btn("stable", "Vote Stable")}${btn("drop", "Vote Drop")}</div>
+  </div></div></div>`;
+}
+
+function baseStatusHTML() {
+  const i = roundInfo();
+  if (!i.started) return `<div class="vstatus closed">Voting has not started yet. It opens in ${timeLeft(i.ms)}.</div>`;
+  return i.open
+    ? `<div class="vstatus open">Voting is open. It closes in ${timeLeft(i.ms)}.</div>`
+    : `<div class="vstatus closed">Voting is closed this week. Winners of the week are shown below. Voting opens again in ${timeLeft(i.ms)}.</div>`;
+}
+const statusHTML = () => baseStatusHTML() + (voteMsg ? `<div class="vstatus closed">${esc(voteMsg)}</div>` : "");
+function liveHTML() {
+  let cls = "", txt;
+  if (!FB) txt = "Global votes are not connected. Votes are only saved on this device.";
+  else if (fbStatus.state === "live") { cls = "live"; txt = "Global votes: live. Last updated " + fbStatus.at.toLocaleTimeString() + ". Refreshes every 30 seconds."; }
+  else if (fbStatus.state === "error") { cls = "error"; txt = "Global votes: connection problem. " + fbStatus.msg; }
+  else txt = "Global votes: connecting...";
+  return `<div class="vlive ${cls}"><i></i><span>${esc(txt)}</span>${FB ? '<button class="vrefresh">Refresh now</button>' : ""}</div>`;
+}
+function statsHTML(isShiny) {
+  const t = { raise: 0, stable: 0, drop: 0 }; let units = 0;
+  all.filter(u => (u.rarity === "shiny") === isShiny).forEach(u => {
+    const x = tally(u.name);
+    t.raise += x.raise; t.stable += x.stable; t.drop += x.drop;
+    if (x.raise + x.stable + x.drop) units++;
+  });
+  const tot = t.raise + t.stable + t.drop;
+  return `<div class="vstats">
+    <div class="vstat"><b>${fmt(tot)}</b><span>${FB ? "Global votes" : "Votes on this device"}</span></div>
+    <div class="vstat r"><b>${fmt(t.raise)}</b><span>Raise</span></div>
+    <div class="vstat s"><b>${fmt(t.stable)}</b><span>Stable</span></div>
+    <div class="vstat d"><b>${fmt(t.drop)}</b><span>Drop</span></div>
+    <div class="vstat"><b>${units}</b><span>Units voted on</span></div>
+  </div>`;
+}
+function winnersHTML(isShiny) {
+  const latest = {};
+  ((CHANGES[0] || {}).changes || []).forEach(c => { latest[c.name] = c; });
+  const rows = all.filter(u => (u.rarity === "shiny") === isShiny)
+    .map(u => ({ u, o: outcome(u), n: act(u.name) }))
+    .filter(x => x.o.cls && !BLACKLIST[x.u.name])
+    .sort((a, b) => b.n - a.n);
+  return `<section class="vsec winners"><h2>Winners of the Week</h2>
+    <p class="vsub">Voting is closed. These are the results of the last vote.</p>` +
+    (rows.length ? rows.map(({ u, o, n }) => `
+      <div class="wrow ${u.rarity}" style="--c:${RARITIES[u.rarity]}">
+        <img src="${esc(u.imageUrl)}" alt="">
+        <div class="wn">${esc(u.name)}<small>${n} vote${n === 1 ? "" : "s"}</small></div>
+        <span class="wr ${o.cls}">${o.label}</span>
+        <span class="wv">${latest[u.name] ? "Updated: " + fmt(latest[u.name].from) + " to " + fmt(latest[u.name].to) : "Suggested" + o.extra}</span>
+      </div>`).join("") : `<p class="none-yet">No unit won this week (everything tied or got no votes).</p>`) +
+    `</section>`;
+}
+function renderVoteSet(gridEl, qEl, isShiny) {
+  const term = qEl.value.trim().toLowerCase();
+  const list = all.filter(u => (u.rarity === "shiny") === isShiny && (!term || u.name.toLowerCase().includes(term) || u.rarity.includes(term)));
+  const html = SECTIONS.map(sec => {
+    const items = list.filter(u => placement[u.name] === sec.key);
+    if (sec.key === "hot" || sec.key === "basic") items.sort((x, y) => voteRank[x.name] - voteRank[y.name]);
+    if (!items.length && (term || sec.key === "blacklisted")) return "";
+    return `<section class="vsec ${sec.key}"><h2>${sec.title}</h2><p class="vsub">${sec.sub}</p>` +
+      (items.length ? `<div class="grid">${items.map(voteCard).join("")}</div>` : `<p class="none-yet">No units here yet.</p>`) + `</section>`;
+  }).join("");
+  const info = roundInfo();
+  gridEl.innerHTML = statusHTML() + liveHTML() + statsHTML(isShiny) + (info.started && !info.open ? winnersHTML(isShiny) : "") +
+    (html || `<p class="empty">Nothing matches that search.</p>`);
+}
+function renderVotes() {
+  renderVoteSet(vgrid, vq, false);
+  renderVoteSet(svgrid, svq, true);
+}
+vq.addEventListener("input", renderVotes);
+svq.addEventListener("input", renderVotes);
+const sending = new Set();
+let voteMsg = "";
+function flash(m) {
+  voteMsg = m; renderVotes();
+  setTimeout(() => { voteMsg = ""; renderVotes(); }, 5000);
+}
+function adjust(name, from, to) {   /* instant on-screen update before the server answers */
+  const t = VOTE_COUNTS[name] = Object.assign({ raise: 0, stable: 0, drop: 0 }, VOTE_COUNTS[name]);
+  if (from) t[from] = Math.max(0, t[from] - 1);
+  if (to) t[to]++;
+}
+async function sendVote(name, from, to) {
+  const body = {};
+  if (from) body[from] = { ".sv": { increment: -1 } };
+  if (to) body[to] = { ".sv": { increment: 1 } };
+  const res = await fetch(FB + "/votes/r" + loadedRound + "/" + fbKey(name) + ".json", { method: "PATCH", body: JSON.stringify(body) });
+  if (!res.ok) throw new Error("vote failed " + res.status);
+}
+const saveMine = () => { try { localStorage.setItem("tftd-votes-r" + loadedRound, JSON.stringify(mine)); } catch (err) {} };
+async function onVoteClick(e) {
+  const b = e.target.closest(".vb");
+  if (!b || !roundInfo().open) return;   /* voting is off during the closed week */
+  const name = b.closest(".card").dataset.name;
+  if (BLACKLIST[name]) return;
+  if (sending.has(name)) return;
+  const prev = mine[name], next = prev === b.dataset.v ? null : b.dataset.v;   /* click again to undo */
+  if (next) mine[name] = next; else delete mine[name];
+  if (FB) {
+    sending.add(name);
+    adjust(name, prev, next);
+    renderVotes();
+    try { await sendVote(name, prev, next); }
+    catch (err) {
+      if (prev) mine[name] = prev; else delete mine[name];
+      adjust(name, next, prev);
+      sending.delete(name);
+      flash("Could not save your vote. Check your connection and try again.");
+      return;
+    }
+    sending.delete(name);
+  }
+  saveMine();
+  renderVotes();
+}
+vgrid.addEventListener("click", onVoteClick);
+svgrid.addEventListener("click", onVoteClick);
+document.addEventListener("click", e => { if (e.target.closest(".vrefresh")) loadVotes().then(updateVotes); });
+
+/* ---------- side panel ---------- */
+const side = document.getElementById("side"), sideTab = document.getElementById("sideTab");
+sideTab.addEventListener("click", () => {
+  const open = side.classList.toggle("open");
+  sideTab.setAttribute("aria-expanded", open);
+});
+/* ---------- AUTO VALUE CHANGES (reads your GitHub commits) ----------
+   Fill in GITHUB_REPO and the page compares the values in each commit of this file with the commit before it.
+   Every commit that changed a value becomes a dated block in the panel, newest first, with the old and new value.
+   The date is the commit date. Your repo must be public. Leave GITHUB_REPO empty to use only the manual CHANGES list. */
+const GITHUB_REPO = "";          /* example: "yourname/titan-td-values" */
+const GITHUB_BRANCH = "main";    /* the branch your site is published from */
+const GITHUB_FILE = "index.html";/* the path of this file in the repo */
+const MAX_COMMITS = 30;          /* how many recent commits to look back through */
+
+const changesEl = document.getElementById("changes");
+/* each date gets a line above and below it, then that date's changes */
+function drawChanges(blocks) {
+  changesEl.innerHTML = blocks.length ? blocks.map(b =>
+    `<div class="cdate">${esc(b.date)}</div>` +
+    b.changes.map(c =>
+      `<div class="chg ${c.to >= c.from ? "up" : "down"}"><span>${esc(c.name)}</span><b>${fmt(c.from)} to ${fmt(c.to)}</b></div>`).join("")
+  ).join("")
+    : `<p class="none-yet">No value changes yet. New changes show up here once the creator updates the values.</p>`;
+}
+drawChanges(CHANGES);
+
+/* read { unit name: price } out of the source text of an old version of this file */
+function valuesFromSource(src) {
+  const a = src.indexOf("const data = {"), b = src.indexOf("/* ---------- build the list");
+  if (a < 0 || b < 0 || b < a) return null;
+  try {
+    const d = new Function("CL", src.slice(a, b) + "\nreturn data;")(CL);
+    const out = {};
+    for (const r in d) d[r].forEach(u => { out[u.name] = u.price; });
+    return out;
+  } catch (e) { return null; }
+}
+async function loadAutoChanges() {
+  if (!GITHUB_REPO) return;
+  const KEY = "tftd-auto-changes";
+  try {   /* reuse the last result for 10 minutes so GitHub's rate limit is not hit */
+    const c = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (c && c.repo === GITHUB_REPO && Date.now() - c.t < 600000) { if (c.blocks.length) drawChanges(c.blocks); return; }
+  } catch (e) {}
+  try {
+    const api = "https://api.github.com/repos/" + GITHUB_REPO + "/commits?sha=" + encodeURIComponent(GITHUB_BRANCH) +
+                "&path=" + encodeURIComponent(GITHUB_FILE) + "&per_page=" + MAX_COMMITS;
+    const commits = await (await fetch(api)).json();
+    if (!Array.isArray(commits) || commits.length < 2) return;
+    const vals = await Promise.all(commits.map(c =>
+      fetch("https://raw.githubusercontent.com/" + GITHUB_REPO + "/" + c.sha + "/" + GITHUB_FILE)
+        .then(r => r.ok ? r.text() : null).then(t => t && valuesFromSource(t)).catch(() => null)));
+    const blocks = [];
+    for (let i = 0; i < commits.length - 1; i++) {   /* commits[0] is the newest */
+      const now = vals[i], before = vals[i + 1];
+      if (!now || !before) continue;
+      const date = new Date(commits[i].commit.committer.date).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+      let block = blocks.find(b => b.date === date);
+      for (const name in now) {
+        if (!(name in before) || before[name] === now[name]) continue;
+        if (!block) { block = { date, changes: [] }; blocks.push(block); }
+        const same = block.changes.find(x => x.name === name);
+        if (same) same.from = before[name];   /* changed twice on the same day: show first old value to last new value */
+        else block.changes.push({ name, from: before[name], to: now[name] });
+      }
+      if (block) block.changes = block.changes.filter(x => x.from !== x.to);
+    }
+    const shown = blocks.filter(b => b.changes.length);
+    try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), repo: GITHUB_REPO, blocks: shown })); } catch (e) {}
+    if (shown.length) drawChanges(shown);
+  } catch (e) {}
+}
+loadAutoChanges();
+
+const updateVotes = () => { syncRound(); refreshPlacement(); renderVotes(); };
+updateVotes();
+loadVotes().then(updateVotes);
+setInterval(() => loadVotes().then(updateVotes), 30000);   /* global votes refresh every 30 seconds */
+
+/* ---------- VALUE CALCULATOR ----------
+   layout: units panel | Offer | verdict | Receive | units panel
+   the left panel adds to Offer, the right panel adds to Receive */
+const FAIR = 0.05;   /* offers within 5% of each other count as a fair trade */
+const SIDES = { left: "Offer", right: "Receive" };
+const calc = { left: {}, right: {} };
+const byName = Object.fromEntries(all.map(u => [u.name, u]));
+const csides = document.getElementById("csides");
+
+const boxHTML = k => `
+  <div class="cside cbox" data-side="${k}">
+    <h2>${SIDES[k]}</h2>
+    <div class="offer" id="offer-${k}"></div>
+    <div class="totals" id="tot-${k}"></div>
+  </div>`;
+csides.innerHTML = boxHTML("left") +
+  `<div class="cmid"><div class="verdict" id="verdict"></div></div>` +
+  boxHTML("right");
+
+/* bottom bar: pick a unit, set an amount, then add it to Offer or Receive */
+const dq = document.getElementById("dq"), strip = document.getElementById("strip");
+const dsel = document.getElementById("dsel"), amtEl = document.getElementById("amt");
+let picked = null, dfilter = "all";
+const dfiltersEl = document.getElementById("dfilters");
+dfiltersEl.innerHTML = FILTERS.map(([k, label]) =>
+  `<button data-f="${k}" class="${k === dfilter ? "on" : ""}" style="--fc:${k === "all" ? "#2ab8f0" : RARITIES[k]}">${label}</button>`).join("");
+dfiltersEl.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  dfilter = b.dataset.f;
+  dfiltersEl.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  renderStrip();
+});
+
+function renderStrip() {
+  const term = dq.value.trim().toLowerCase();
+  const list = all.filter(u => (dfilter === "all" || u.rarity === dfilter) && (!term || u.name.toLowerCase().includes(term) || u.rarity.includes(term)));
+  strip.innerHTML = list.map(u => `
+    <button class="mini ${u.rarity}${picked === u.name ? " picked" : ""}" data-name="${esc(u.name)}" style="--c:${RARITIES[u.rarity]}" title="${esc(u.name)}">
+      <img src="${esc(u.imageUrl)}" alt="" loading="lazy"><span>${esc(u.name)}</span><em>${fmt(u.price)}</em>
+    </button>`).join("") || `<p class="none-yet">Nothing matches that search.</p>`;
+}
+function renderSel(msg) {
+  if (!picked) { dsel.innerHTML = `<span class="none-yet">${msg || "Pick a unit below"}</span>`; return; }
+  const u = byName[picked];
+  dsel.innerHTML = `<img src="${esc(u.imageUrl)}" alt=""><div><b>${esc(u.name)}</b><br><em>${fmt(u.price)} each</em></div>`;
+}
+const getAmt = () => { const n = parseInt(amtEl.value, 10); return n > 0 ? Math.min(n, 999) : 1; };
+const setAmt = n => { amtEl.value = Math.max(1, Math.min(999, n)); };
+function addTo(side) {
+  if (!picked) { renderSel("Pick a unit first"); return; }
+  calc[side][picked] = (calc[side][picked] || 0) + getAmt();
+  renderOffers();
+}
+dq.addEventListener("input", renderStrip);
+strip.addEventListener("click", e => {
+  const m = e.target.closest(".mini");
+  if (!m) return;
+  picked = m.dataset.name;
+  strip.querySelectorAll(".mini").forEach(x => x.classList.toggle("picked", x.dataset.name === picked));
+  renderSel();
+});
+document.getElementById("amtDec").addEventListener("click", () => setAmt(getAmt() - 1));
+document.getElementById("amtInc").addEventListener("click", () => setAmt(getAmt() + 1));
+amtEl.addEventListener("change", () => setAmt(getAmt()));
+document.getElementById("addOffer").addEventListener("click", () => addTo("left"));
+document.getElementById("addRecv").addEventListener("click", () => addTo("right"));
+
+function renderOffers() {
+  const sum = {};
+  for (const k in SIDES) {
+    const rows = Object.entries(calc[k]);
+    sum[k] = rows.reduce((t, [n, q]) => t + byName[n].price * q, 0);
+    document.getElementById("offer-" + k).innerHTML = rows.length ? rows.map(([n, q]) => {
+      const u = byName[n];
+      return `<div class="orow ${u.rarity}" style="--c:${RARITIES[u.rarity]}" data-name="${esc(n)}">
+        <img src="${esc(u.imageUrl)}" alt="">
+        <div class="oinfo">
+          <span class="oname">${esc(n)}</span>
+          <div class="obar">
+            <div class="qty"><button data-act="dec" aria-label="Remove one">-</button><b>${q}</b><button data-act="inc" aria-label="Add one">+</button><button data-act="del" class="del" aria-label="Remove all">x</button></div>
+            <span class="ov">${fmt(u.price * q)}</span>
+          </div>
+        </div></div>`;
+    }).join("") : `<p class="none-yet">Pick a unit in the bar below, then press Add to ${SIDES[k]}.</p>`;
+    document.getElementById("tot-" + k).innerHTML =
+      `<span>Total: ${fmt(sum[k])}</span><span class="tu"><img src="${UTTV_IMG}" alt="">UTTVs: ${(sum[k] / UTTV).toFixed(2)}</span>`;
+  }
+  const v = document.getElementById("verdict"), l = sum.left, r = sum.right, big = Math.max(l, r), diff = r - l;
+  const clear = `<button id="cclear">Clear</button>`;
+  if (!l && !r) { v.className = "verdict"; v.innerHTML = "Add units to both sides to compare."; return; }
+  const amt = `${fmt(Math.abs(diff))} value (${(Math.abs(diff) / UTTV).toFixed(2)} UTTVs)`;
+  if (Math.abs(diff) / big <= FAIR) { v.className = "verdict fair"; v.innerHTML = "Fair trade" + clear; }
+  else if (diff > 0) { v.className = "verdict win"; v.innerHTML = "You win by " + amt + clear; }
+  else { v.className = "verdict lose"; v.innerHTML = "You lose by " + amt + clear; }
+}
+
+csides.addEventListener("click", e => {
+  const step = e.target.closest(".qty button");
+  if (!step) return;
+  const side = step.closest(".cside").dataset.side, offer = calc[side];
+  const n = step.closest(".orow").dataset.name;
+  if (step.dataset.act === "del") delete offer[n];
+  else {
+    offer[n] += step.dataset.act === "inc" ? 1 : -1;
+    if (offer[n] <= 0) delete offer[n];
+  }
+  renderOffers();
+});
+document.getElementById("verdict").addEventListener("click", e => {
+  if (e.target.id === "cclear") { calc.left = {}; calc.right = {}; renderOffers(); }
+});
+renderStrip(); renderSel(); renderOffers();
+
+/* ================= INVENTORY + TRADING =================
+   Profiles, inventories, offers, messages and reports are saved in your Firebase database (the same FIREBASE_URL as the votes).
+   In the Firebase console the rules must allow read and write on: profiles, inventories, trading, dms, reports, reportlog, blocks. */
+const BLOCK_DAYS = 7;          /* how long a violation blocks a player from trading */
+const REPORTS_TO_BLOCK = 3;    /* how many different players must report someone for the automatic block */
+const MAX_OFFERS = 5;          /* active listings per player */
+const OFFER_DAYS = 7;          /* a listing disappears after this many days */
+
+/* ---- word filter (names and messages) ---- */
+const BAD_SUB = ["fuck","shit","bitch","dick","cocksuck","pussy","cunt","penis","vagina","nigga","nigger","faggot","whore","slut","rape","nazi","hitler","porn","larp","troll","trool","retard","dildo","blowjob","anus","nsfw","hentai","masturb","cumshot","pedo","molest"];
+const BAD_EXACT = ["ass","sex","cum","tit","tits","fap","fag","fagg","anal","dik","hoe","kys","cock","boob","boobs"];
+const ALLOWED = ["control","controller","patrol","petrol","grape","drape","scrape","peacock","cockpit","cocktail","hancock","uranus","scunthorpe","trolley","astrology","nigeria","nigerian"];
+const LEET = { "0":"o","1":"i","!":"i","3":"e","4":"a","@":"a","5":"s","$":"s","7":"t","8":"b" };
+const squash = s => s.toLowerCase().replace(/[01!345@$78]/g, c => LEET[c]).replace(/[^a-z]/g, "").replace(/(.)\1+/g, "$1");
+const BADS = BAD_SUB.map(squash), BADE = BAD_EXACT.map(squash), OKW = ALLOWED.map(squash);
+function badWord(w) {
+  let s = squash(w);
+  if (!s) return false;
+  if (BADE.includes(s)) return true;
+  OKW.forEach(a => { s = s.split(a).join(""); });
+  return BADS.some(b => s.includes(b));
+}
+const badText = t => t.split(/\s+/).some(badWord);
+
+/* ---- small helpers ---- */
+const LS = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const nameKey = n => n.toLowerCase().replace(/[^a-z0-9]/g, "");
+function devId() {
+  let d = LS.get("tftd-dev", null);
+  if (!d) { d = Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b => b.toString(16).padStart(2, "0")).join(""); LS.set("tftd-dev", d); }
+  return d;
+}
+async function fb(path, method = "GET", body) {
+  if (!FB) throw new Error("no database");
+  const r = await fetch(FB + path + ".json", { method, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store" });
+  if (!r.ok) throw new Error("db " + r.status);
+  return r.json();
+}
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + "m ago" : m < 1440 ? Math.round(m / 60) + "h ago" : Math.round(m / 1440) + "d ago"; };
+const avatarImg = p => { const u = byName[p && p.avatar]; return u ? `<img class="av" src="${esc(u.imageUrl)}" alt="">` : `<span class="av"></span>`; };
+let me = LS.get("tftd-profile", null);   /* { name, key, avatar, owner } */
+
+/* ---- shiny versions of units ---- */
+const SHINY_OF = {};
+all.filter(u => u.rarity === "shiny").forEach(u => { SHINY_OF[u.name.slice(6).toLowerCase()] = u.name; });
+Object.assign(SHINY_OF, { "neko (fallen)": "Shiny Neko TV (fallen)", "upgraded titan tv (uttv)": "Shiny Upgraded Titan TV", "witch tv woman": "Shiny Witch Tv", "witch tv woman (broom)": "Shiny Witch Tv Broom" });
+const shinyOf = n => SHINY_OF[n.toLowerCase()] || null;
+
+/* ---- popups ---- */
+const modalEl = document.getElementById("modal");
+function openModal(html, cls = "") {
+  modalEl.innerHTML = `<div class="mwrap ${cls}"><div class="mbox panel">${html}</div></div>`;
+  modalEl.classList.add("on");
+  document.body.classList.toggle("listing-open", cls === "list");   /* hides the Discord mark on the listing page */
+  return modalEl.firstElementChild;
+}
+function closeModal() { modalEl.classList.remove("on"); modalEl.innerHTML = ""; document.body.classList.remove("listing-open"); }
+modalEl.addEventListener("click", e => {
+  if (e.target.closest("[data-close]")) { closeModal(); return; }
+  if (e.target.classList.contains("mwrap") && !e.target.classList.contains("list")) closeModal();
+});
+
+/* ---- reusable parts: unit picker, item rows ---- */
+function buildPicker(root, adders) {
+  const st = { picked: null, f: "all" };
+  root.innerHTML = `<div class="dock-top">
+    <label class="search small"><div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="pk-q" type="search" placeholder="Search units..." autocomplete="off"></div></label>
+    <div class="dsel pk-sel"></div>
+    <label class="pk-sh"><input type="checkbox"> Shiny</label>
+    <div class="amt">Amount <button class="pk-dec" type="button">-</button><input class="pk-amt" type="number" min="1" max="999" value="1" inputmode="numeric"><button class="pk-inc" type="button">+</button></div>
+    ${adders.map((a, i) => `<button class="dbtn ${a.cls}" data-i="${i}" type="button">${a.label}</button>`).join("")}
+  </div><div class="filters dfilters pk-f"></div><div class="strip pk-strip"></div>`;
+  const $ = s => root.querySelector(s);
+  const amt = () => { const n = parseInt($(".pk-amt").value, 10); return n > 0 ? Math.min(n, 999) : 1; };
+  $(".pk-f").innerHTML = FILTERS.filter(f => f[0] !== "shiny").map(([k, label]) =>
+    `<button data-f="${k}" type="button" class="${k === "all" ? "on" : ""}" style="--fc:${k === "all" ? "#2ab8f0" : RARITIES[k]}">${label}</button>`).join("");
+  function strip() {
+    const term = $(".pk-q").value.trim().toLowerCase();
+    $(".pk-strip").innerHTML = all.filter(u => u.rarity !== "shiny" && (st.f === "all" || u.rarity === st.f) && (!term || u.name.toLowerCase().includes(term))).map(u => `
+      <button type="button" class="mini ${u.rarity}${st.picked === u.name ? " picked" : ""}" data-name="${esc(u.name)}" style="--c:${RARITIES[u.rarity]}" title="${esc(u.name)}">
+        <img src="${esc(u.imageUrl)}" alt="" loading="lazy"><span>${esc(u.name)}</span><em>${fmt(u.price)}</em></button>`).join("") || `<p class="none-yet">Nothing matches that search.</p>`;
+  }
+  function sel(msg) {
+    const sh = $(".pk-sh input");
+    if (!st.picked) { sh.disabled = true; sh.checked = false; $(".pk-sel").innerHTML = `<span class="none-yet">${msg || "Pick a unit below"}</span>`; return; }
+    const s = shinyOf(st.picked);
+    sh.disabled = !s; if (!s) sh.checked = false;
+    const v = sh.checked && s ? byName[s] : byName[st.picked];
+    $(".pk-sel").innerHTML = `<img src="${esc(v.imageUrl)}" alt=""><div><b>${esc(v.name)}</b><br><em>${fmt(v.price)} each</em></div>`;
+  }
+  $(".pk-q").addEventListener("input", strip);
+  $(".pk-sh input").addEventListener("change", () => sel());
+  root.addEventListener("click", e => {
+    const f = e.target.closest(".pk-f button");
+    if (f) { st.f = f.dataset.f; $(".pk-f").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === f)); strip(); return; }
+    const m = e.target.closest(".mini");
+    if (m) { st.picked = m.dataset.name; $(".pk-strip").querySelectorAll(".mini").forEach(x => x.classList.toggle("picked", x.dataset.name === st.picked)); sel(); return; }
+    if (e.target.closest(".pk-dec")) { $(".pk-amt").value = Math.max(1, amt() - 1); return; }
+    if (e.target.closest(".pk-inc")) { $(".pk-amt").value = Math.min(999, amt() + 1); return; }
+    const b = e.target.closest(".dbtn");
+    if (!b) return;
+    if (!st.picked) { sel("Pick a unit first"); return; }
+    const s = shinyOf(st.picked);
+    adders[+b.dataset.i].fn($(".pk-sh input").checked && s ? s : st.picked, amt());
+  });
+  strip(); sel();
+}
+const sumArr = arr => (arr || []).reduce((t, x) => t + (byName[x.n] ? byName[x.n].price * x.q : 0), 0);
+function addItem(arr, n, q) { const f = arr.find(x => x.n === n); if (f) f.q = Math.min(999, f.q + q); else arr.push({ n, q }); }
+function rowsHTML(arr, edit) {
+  return (arr || []).length ? arr.map((x, i) => {
+    const u = byName[x.n]; if (!u) return "";
+    return `<div class="orow ${u.rarity}" style="--c:${RARITIES[u.rarity]}"><img src="${esc(u.imageUrl)}" alt=""><div class="oinfo"><span class="oname">${esc(u.name)}</span>
+      <div class="obar">${edit ? `<div class="qty" data-i="${i}"><button data-act="dec" type="button">-</button><b>${x.q}</b><button data-act="inc" type="button">+</button><button data-act="del" class="del" type="button">x</button></div>` : `<b>x${x.q}</b>`}<span class="ov">${fmt(u.price * x.q)}</span></div></div></div>`;
+  }).join("") : `<p class="none-yet">Nothing here yet.</p>`;
+}
+function qtyClick(e, arr, done) {
+  const b = e.target.closest(".qty button"); if (!b) return;
+  const i = +b.parentElement.dataset.i, x = arr[i]; if (!x) return;
+  if (b.dataset.act === "del") arr.splice(i, 1);
+  else { x.q += b.dataset.act === "inc" ? 1 : -1; if (x.q <= 0) arr.splice(i, 1); }
+  done();
+}
+const totalsHTML = t => `<span>Total: ${fmt(t)}</span><span class="tu"><img src="${UTTV_IMG}" alt="">UTTVs: ${(t / UTTV).toFixed(2)}</span>`;
+
+/* ---- profile ---- */
+function profileForm(root, done) {
+  root.innerHTML = `<div class="pform"><h2>Create your profile</h2>
+    <p class="note">Pick a profile name and an avatar to use Inventory and Trading. Names can't be inappropriate or contain curse words. Avatars come from the unit pictures (no uploads). Breaking the rules gets you blocked from trading for ${BLOCK_DAYS} days.</p>
+    <input type="text" id="pname" maxlength="16" placeholder="Profile name (3-16 letters, numbers or _)" autocomplete="off">
+    <div class="none-yet">Pick your avatar:</div>
+    <div class="avgrid">${all.filter(u => u.rarity !== "shiny").map(u => `<button type="button" data-n="${esc(u.name)}" title="${esc(u.name)}"><img src="${esc(u.imageUrl)}" alt="" loading="lazy"></button>`).join("")}</div>
+    <div class="pmsg" id="pmsg"></div>
+    <div class="mfoot"><button class="dbtn give" id="psave" type="button">Create profile</button></div></div>`;
+  let av = null;
+  const msg = t => { root.querySelector("#pmsg").textContent = t; };
+  root.querySelector(".avgrid").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    av = b.dataset.n;
+    root.querySelectorAll(".avgrid button").forEach(x => x.classList.toggle("sel", x === b));
+  };
+  root.querySelector("#psave").onclick = async () => {
+    const name = root.querySelector("#pname").value.trim();
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) return msg("Use 3 to 16 letters, numbers or _.");
+    if (badWord(name)) return msg("That name isn't allowed. Pick a different one.");
+    if (!av) return msg("Pick an avatar.");
+    if (!FB) return msg("Profiles need the global database to be connected.");
+    const key = nameKey(name);
+    try {
+      const ex = await fb("/profiles/" + key);
+      if (ex && ex.owner !== devId()) return msg("That name is taken.");
+      await fb("/profiles/" + key, "PUT", { name, avatar: av, owner: devId(), t: Date.now() });
+      me = { name, key, avatar: av, owner: devId() }; LS.set("tftd-profile", me);
+      done();
+    } catch (e) { msg("Could not reach the database. Try again."); }
+  };
+}
+
+/* ---- inventory ---- */
+let inv = LS.get("tftd-inv", []), invTimer = null;
+function invSave() {
+  LS.set("tftd-inv", inv); clearTimeout(invTimer);
+  if (me && FB) invTimer = setTimeout(() => fb("/inventories/" + me.key, "PUT", { name: me.name, avatar: me.avatar, items: inv, t: Date.now() }).catch(() => {}), 800);
+}
+function invDraw() {
+  document.getElementById("invlist").innerHTML = rowsHTML(inv, true);
+  document.getElementById("invtot").innerHTML = totalsHTML(sumArr(inv));
+}
+function invRender() {
+  const root = document.getElementById("invbody");
+  if (!me) { root.dataset.built = ""; profileForm(root, invRender); return; }
+  if (root.dataset.built !== me.key) {
+    root.dataset.built = me.key;
+    root.innerHTML = `<div class="pbar">${avatarImg(me)}<span>${esc(me.name)}</span></div>
+      <div class="inv-wrap">
+        <div class="cside"><div id="invpick"></div></div>
+        <div class="cside"><h2>My Inventory</h2><div class="offer" id="invlist"></div><div class="totals" id="invtot"></div>
+          <p class="none-yet" style="margin-top:8px">Saved automatically. Other players can look you up by name.</p></div>
+        <div class="cside"><h2>Look up a player</h2>
+          <div class="tools" style="margin:0 0 12px"><label class="search"><div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="invq" type="search" placeholder="Player name..." autocomplete="off"></div></label>
+          <button class="dbtn give" id="invgo" type="button">Look up</button></div><div id="invres"></div></div>
+      </div>`;
+    buildPicker(document.getElementById("invpick"), [{ label: "Add to Inventory", cls: "give", fn: (n, q) => { addItem(inv, n, q); invSave(); invDraw(); } }]);
+    document.getElementById("invlist").addEventListener("click", e => qtyClick(e, inv, () => { invSave(); invDraw(); }));
+    document.getElementById("invgo").onclick = async () => {
+      const k = nameKey(document.getElementById("invq").value), out = document.getElementById("invres");
+      if (!k) return;
+      out.innerHTML = `<p class="none-yet">Looking...</p>`;
+      try {
+        const r = await fb("/inventories/" + k);
+        if (!r) { out.innerHTML = `<p class="none-yet">No inventory found for that name.</p>`; return; }
+        const items = r.items || [];
+        out.innerHTML = `<div class="pbar">${avatarImg(r)}<span>${esc(r.name)}</span></div><div class="offer">${rowsHTML(items, false)}</div><div class="totals">${totalsHTML(sumArr(items))}</div>`;
+      } catch (e) { out.innerHTML = `<p class="none-yet">Could not reach the database.</p>`; }
+    };
+  }
+  invDraw();
+}
+
+/* ---- trading ---- */
+let offers = [], inbox = [], tradeMode = "all";
+async function myBlock() {
+  try {
+    const [a, b] = await Promise.all([fb("/blocks/" + me.key), fb("/blocks/d" + devId())]);
+    const u = Math.max((a && a.until) || 0, (b && b.until) || 0);
+    return u > Date.now() ? u : 0;
+  } catch (e) { return 0; }
+}
+const blockMsg = u => "You are blocked from trading until " + new Date(u).toLocaleDateString() + ".";
+function tradeOpen() {
+  const root = document.getElementById("tradebody");
+  if (!me) { root.dataset.built = ""; profileForm(root, tradeOpen); return; }
+  if (root.dataset.built !== me.key) {
+    root.dataset.built = me.key;
+    root.innerHTML = `<p class="note">Rules: no inappropriate names, messages or content. Avatars are unit pictures only. Breaking the rules, or getting reported by ${REPORTS_TO_BLOCK} different players, blocks you from trading for ${BLOCK_DAYS} days.</p>
+      <div class="tbar"><div class="tl"><button class="on" data-m="all" type="button">Offers</button><button data-m="mine" type="button">My Offers</button></div>
+        <button class="dmbar" id="dmbar" type="button">Messages</button>
+        <button class="dbtn give" id="listbtn" type="button">List</button></div>
+      <div class="pmsg" id="tmsg"></div><div class="grid tgrid" id="tgrid"></div>`;
+    root.querySelector(".tl").onclick = e => { const b = e.target.closest("button"); if (!b) return; tradeMode = b.dataset.m; root.querySelectorAll(".tl button").forEach(x => x.classList.toggle("on", x === b)); drawTrade(); };
+    document.getElementById("listbtn").onclick = listModal;
+    document.getElementById("dmbar").onclick = inboxModal;
+    document.getElementById("tgrid").onclick = e => {
+      const b = e.target.closest("[data-act]"); if (!b) return;
+      const o = offers.find(x => x.id === b.closest(".ocard").dataset.id); if (!o) return;
+      if (b.dataset.act === "dm") dmModal(o.by, o.name, "About their listing");
+      else if (b.dataset.act === "rep") reportModal({ by: o.by, name: o.name, id: o.id });
+      else if (b.dataset.act === "del") fb("/trading/offers/" + o.id, "DELETE").then(loadTrade).catch(() => {});
+    };
+  }
+  loadTrade();
+}
+async function loadTrade() {
+  const msg = document.getElementById("tmsg");
+  if (!msg) return;
+  try {
+    const [o, b, d] = await Promise.all([fb("/trading/offers"), fb("/blocks"), fb("/dms/" + me.key)]);
+    const blocks = b || [], now = Date.now();
+    offers = Object.entries(o || {}).map(([id, v]) => ({ id, ...v }))
+      .filter(v => v.t > now - OFFER_DAYS * 86400000 && !(blocks[v.by] && blocks[v.by].until > now))
+      .sort((x, y) => y.t - x.t);
+    inbox = Object.entries(d || {}).map(([id, v]) => ({ id, ...v })).sort((x, y) => y.t - x.t);
+    msg.textContent = "";
+  } catch (e) { msg.textContent = "Could not load trades. Check your connection and the database rules."; }
+  drawTrade();
+}
+function offerCard(o) {
+  const side = arr => (arr || []).slice(0, 6).map(x => { const u = byName[x.n]; return u ? `<span class="tth ${u.rarity}" style="--c:${RARITIES[u.rarity]}" title="${esc(u.name)} x${x.q}"><img src="${esc(u.imageUrl)}" alt="">${x.q > 1 ? `<i>x${x.q}</i>` : ""}</span>` : ""; }).join("") + ((arr || []).length > 6 ? `<span class="more">+${arr.length - 6}</span>` : "");
+  const mineO = me && o.by === me.key;
+  return `<div class="ocard" data-id="${esc(o.id)}"><div class="ohead">${avatarImg(o)}<b>${esc(o.name)}</b><small>${ago(o.t)}</small></div>
+    <div class="oswap">
+      <div class="oside"><h4>Offering</h4><div class="ounits">${side(o.offering)}</div><span class="ov">Value: ${fmt(sumArr(o.offering))}</span></div>
+      <div class="oarrow">&rarr;</div>
+      <div class="oside"><h4>Looking for</h4><div class="ounits">${side(o.asking)}</div><span class="ov">Value: ${fmt(sumArr(o.asking))}</span></div></div>
+    <div class="obtns">${mineO ? `<button class="vote" data-act="del" type="button">Remove listing</button>` : `<button class="vote" data-act="dm" type="button">DM</button><button class="vote rep" data-act="rep" type="button">Report violation</button>`}</div></div>`;
+}
+function drawTrade() {
+  const g = document.getElementById("tgrid"); if (!g) return;
+  const list = offers.filter(o => tradeMode === "all" || o.by === me.key);
+  g.innerHTML = list.length ? list.map(offerCard).join("") : `<p class="empty">${tradeMode === "mine" ? "You have no listings." : "No offers yet. Press List to post the first one."}</p>`;
+  const seen = LS.get("tftd-dmseen", 0), fresh = inbox.filter(m => m.t > seen).length, last = inbox[0];
+  document.getElementById("dmbar").innerHTML = `Messages${fresh ? ` (${fresh} new)` : ""}${last ? `<small>${esc(last.from)}: ${esc(last.text)}</small>` : ""}`;
+}
+function dmModal(toKey, toName, ctx) {
+  const box = openModal(`<h2>Message ${esc(toName)}</h2><p class="none-yet">${esc(ctx)}</p>
+    <textarea id="dmt" maxlength="300" placeholder="Write your message (keep it clean)"></textarea><div class="pmsg" id="dmm"></div>
+    <div class="mfoot"><button class="dbtn give" id="dms" type="button">Send</button><button class="dbtn plain" data-close type="button">Cancel</button></div>`);
+  const m = t => { box.querySelector("#dmm").textContent = t; };
+  box.querySelector("#dms").onclick = async () => {
+    const text = box.querySelector("#dmt").value.trim();
+    if (!text) return m("Write a message first.");
+    if (badText(text)) return m("That message has words that aren't allowed.");
+    const u = await myBlock(); if (u) return m(blockMsg(u));
+    try { await fb("/dms/" + toKey, "POST", { from: me.name, fromKey: me.key, text, ctx, t: Date.now() }); closeModal(); }
+    catch (e) { m("Could not send. Try again."); }
+  };
+}
+function inboxModal() {
+  LS.set("tftd-dmseen", inbox.length ? inbox[0].t : Date.now());
+  const box = openModal(`<div class="mhead"><h2>Messages</h2><button class="dbtn plain" data-close type="button">Close</button></div>
+    ${inbox.length ? inbox.map(m => `<div class="msgrow" data-id="${esc(m.id)}"><b>${esc(m.from)}</b><small>${ago(m.t)}</small><p>${esc(m.text)}</p><div class="mb"><button data-a="reply" type="button">Reply</button><button data-a="rep" type="button">Report</button><button data-a="del" type="button">Delete</button></div></div>`).join("") : `<p class="none-yet">No messages yet.</p>`}`);
+  box.onclick = e => {
+    const b = e.target.closest("[data-a]"); if (!b) return;
+    const m = inbox.find(x => x.id === b.closest(".msgrow").dataset.id); if (!m) return;
+    if (b.dataset.a === "reply") dmModal(m.fromKey, m.from, "Reply");
+    else if (b.dataset.a === "rep") reportModal({ by: m.fromKey, name: m.from, id: null });
+    else fb("/dms/" + me.key + "/" + m.id, "DELETE").then(() => { inbox = inbox.filter(x => x.id !== m.id); inboxModal(); drawTrade(); }).catch(() => {});
+  };
+  drawTrade();
+}
+function reportModal(t) {
+  if (t.by === me.key) return;
+  const box = openModal(`<h2>Report ${esc(t.name)}</h2>
+    <select id="rr"><option>Inappropriate name</option><option>NSFW or inappropriate avatar or content</option><option>Scamming</option><option>Harassment in messages</option><option>Other</option></select>
+    <textarea id="rn" maxlength="200" placeholder="What happened? (optional)"></textarea><div class="pmsg" id="rm"></div>
+    <div class="mfoot"><button class="dbtn give" id="rs" type="button">Send report</button><button class="dbtn plain" data-close type="button">Cancel</button></div>`);
+  const m = (x, ok) => { const e = box.querySelector("#rm"); e.textContent = x; e.classList.toggle("ok", !!ok); };
+  box.querySelector("#rs").onclick = async () => {
+    try {
+      const rep = { reason: box.querySelector("#rr").value, note: box.querySelector("#rn").value.trim(), offer: t.id, t: Date.now() };
+      await fb("/reports/" + t.by + "/" + me.key, "PUT", rep);
+      const all2 = (await fb("/reports/" + t.by)) || {};
+      if (Object.keys(all2).length >= REPORTS_TO_BLOCK) {   /* enough different players reported: block for BLOCK_DAYS, then clear the reports */
+        const blk = { until: Date.now() + BLOCK_DAYS * 86400000, why: "reports" };
+        await fb("/blocks/" + t.by, "PUT", blk);
+        const p = await fb("/profiles/" + t.by);
+        if (p && p.owner) await fb("/blocks/d" + p.owner, "PUT", blk);
+        await fb("/reportlog/" + t.by + "/" + Date.now(), "PUT", all2);
+        await fb("/reports/" + t.by, "DELETE");
+      }
+      m("Report sent. Thank you.", true);
+      setTimeout(closeModal, 1200);
+    } catch (e) { m("Could not send the report. Try again."); }
+  };
+}
+function listModal() {
+  const d = { offering: [], asking: [] };
+  const box = openModal(`<div class="mhead"><h2>List a trade</h2><button class="dbtn plain" data-close type="button">Close</button></div>
+    <div class="cside"><div id="lpick"></div></div>
+    <div class="csides lside">
+      <div class="cside" data-s="offering"><h2>Offering</h2><div class="offer" id="lo"></div><div class="totals" id="lot"></div></div>
+      <div class="cmid"><div class="oarrow" style="font-size:44px">&rarr;</div></div>
+      <div class="cside" data-s="asking"><h2>Looking for</h2><div class="offer" id="la"></div><div class="totals" id="lat"></div></div></div>
+    <div class="pmsg" id="lm"></div>
+    <div class="mfoot"><button class="dbtn give" id="lc" type="button">Confirm listing</button></div>`, "list");
+  const draw = () => {
+    box.querySelector("#lo").innerHTML = rowsHTML(d.offering, true); box.querySelector("#lot").innerHTML = totalsHTML(sumArr(d.offering));
+    box.querySelector("#la").innerHTML = rowsHTML(d.asking, true); box.querySelector("#lat").innerHTML = totalsHTML(sumArr(d.asking));
+  };
+  const m = t => { box.querySelector("#lm").textContent = t; };
+  buildPicker(box.querySelector("#lpick"), [
+    { label: "Add to Offering", cls: "give", fn: (n, q) => { addItem(d.offering, n, q); draw(); } },
+    { label: "Add to Looking for", cls: "recv", fn: (n, q) => { addItem(d.asking, n, q); draw(); } }
+  ]);
+  box.querySelectorAll(".cside[data-s]").forEach(c => c.addEventListener("click", e => qtyClick(e, d[c.dataset.s], draw)));
+  box.querySelector("#lc").onclick = async () => {
+    if (!d.offering.length || !d.asking.length) return m("Add at least one unit to Offering and one to Looking for.");
+    if (d.offering.length > 12 || d.asking.length > 12) return m("Max 12 different units per side.");
+    const u = await myBlock(); if (u) return m(blockMsg(u));
+    if (offers.filter(o => o.by === me.key).length >= MAX_OFFERS) return m("You already have " + MAX_OFFERS + " listings. Remove one first.");
+    try {
+      await fb("/trading/offers", "POST", { by: me.key, name: me.name, avatar: me.avatar, offering: d.offering, asking: d.asking, t: Date.now() });
+      closeModal(); loadTrade();
+    } catch (e) { m("Could not post the listing. Try again."); }
+  };
+  draw();
+}
+setInterval(() => { if (document.getElementById("page-trading").classList.contains("on") && !modalEl.classList.contains("on")) loadTrade(); }, 30000);
+function onPageShow(page) { if (page === "trading") tradeOpen(); else if (page === "inventory") invRender(); }
+</script>
+</body>
+</html>
