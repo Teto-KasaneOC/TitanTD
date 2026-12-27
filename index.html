@@ -297,6 +297,18 @@ body.listing-open .profwrap{display:none}
 .oname2 span{font-size:12px;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
 .obtns{grid-template-columns:1fr 1.5fr 1fr}
 .obtns.one{grid-template-columns:1fr}
+
+/* default avatar, crowns, moderator view */
+.av.def{object-fit:contain;padding:3px}
+.profbtn{display:flex;align-items:center;justify-content:center}
+.profbtn img.def{object-fit:contain;padding:5px}
+.crown{font-style:normal;color:#ffc21a;font-size:12px;font-weight:900}
+.pform input[type=password]{width:100%;font:inherit;color:var(--text);background:#0d141c;border:2px solid #25384a;border-radius:10px;padding:10px;margin:8px 0}
+.vrow{display:flex;align-items:center;gap:12px;cursor:pointer}
+.vrow:hover{border-color:var(--cyan)}
+.vrow .av{width:48px;height:48px;flex:none}
+.vinfo{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.vinfo span{font-size:13px;color:#c3d8e6;font-weight:700}
 </style>
 </head>
 <body>
@@ -310,6 +322,7 @@ body.listing-open .profwrap{display:none}
     <button data-page="calculator">Value Calculator</button>
     <button data-page="inventory">Inventory</button>
     <button data-page="trading">Trading</button>
+    <button data-page="view">View</button>
     <div class="profwrap"><button class="profbtn" id="profbtn" type="button" aria-label="Profile"></button><div class="profmenu" id="profmenu"><div class="pm-name"></div><button id="profedit" type="button">Edit profile</button></div></div>
   </nav>
 
@@ -373,6 +386,11 @@ body.listing-open .profwrap{display:none}
   <section class="panel page" id="page-trading">
     <h1>Trading</h1>
     <div id="tradebody"></div>
+  </section>
+
+  <section class="panel page" id="page-view">
+    <h1>View</h1>
+    <div id="viewbody"></div>
   </section>
 
   <section class="panel page" id="page-profile">
@@ -620,94 +638,94 @@ const data = {
   ],
   /* SHINY UNITS: edit price / demand by hand like any other unit. In the All tab they always sit below Items, A to Z. */
   shiny: [
-    { name: "Shiny Astro Titan Camera", price: 40, demand: 1, imageUrl: CL + "v1789029460/astro.webp" },
-    { name: "Shiny Beach Speaker", price: 10, demand: 1, imageUrl: CL + "v1789115433/beach_speaker_guy.png" },
-    { name: "Shiny Bomb Woman", price: 2800, demand: 1, imageUrl: CL + "v1789025489/Bombwomen.webp" },
-    { name: "Shiny Bomb Woman (nuclear)", price: 3200, demand: 3, imageUrl: CL + "v1789025566/bomb_women_Nuclear.webp" },
-    { name: "Shiny Bunny Racer Camera", price: 90, demand: 1, imageUrl: CL + "v1789027857/bunnyracer.webp" },
-    { name: "Shiny Bunny Racer Camera MK.2", price: 200, demand: 4, imageUrl: CL + "v1789027864/bunnyracermk.2.webp" },
-    { name: "Shiny Camera Woman 3.0", price: 10, demand: 1, imageUrl: CL + "v1789115433/Camera_women_3.0.png" },
-    { name: "Shiny Captain Camera", price: 2, demand: 1, imageUrl: CL + "v1789115433/captain_camera.png" },
-    { name: "Shiny Carrot Farmer Camera", price: 1, demand: 1, imageUrl: CL + "v1789115433/carrot_camera_guy.png" },
-    { name: "Shiny CH4D Camera", price: 600, demand: 1, imageUrl: CL + "v1789115434/Ch4D.png" },
-    { name: "Shiny Chainsaw Titan Camera", price: 150, demand: 2, imageUrl: CL + "v1789028268/chainsaw_utc.webp" },
-    { name: "Shiny Chief Scientist Camera (command)", price: 2, demand: 1, imageUrl: CL + "v1789473451/chief_camera.webp" },
-    { name: "Shiny Clock Woman", price: 1200, demand: 1, imageUrl: CL + "v1789025412/Clock_Women.webp" },
-    { name: "Shiny Clock Woman (future)", price: 4000, demand: 1, imageUrl: CL + "f_auto,q_auto/Clock_Women_future" },
-    { name: "Shiny Commander Camera", price: 12, demand: 4, imageUrl: CL + "v1789115436/commander.png" },
-    { name: "Shiny Dark Projector", price: 120, demand: 5, imageUrl: CL + "v1789473452/dark_projector.webp" },
-    { name: "Shiny Dark Projector (rental)", price: 200, demand: 5, imageUrl: CL + "v1789473452/dark_projector.webp" },
-    { name: "Shiny Dark Singularity", price: 30, demand: 1, imageUrl: CL + "v1789115437/dark_singularity.png" },
-    { name: "Shiny Dark Speaker 2.0", price: 1, demand: 1, imageUrl: CL + "v1789484052/dark_speaker_spear.png" },
-    { name: "Shiny Dark Speaker 2.0 (spear)", price: 2, demand: 1, imageUrl: CL + "v1789484052/dark_speaker_spear.png" },
-    { name: "Shiny Dave", price: 90, demand: 1, imageUrl: CL + "v1789029968/dave.webp" },
-    { name: "Shiny Diamond Camera Toilet", price: 200, demand: 1, imageUrl: CL + "v1789027871/diamond_toilet.webp" },
-    { name: "Shiny Energy TV", price: 1400, demand: 3, imageUrl: CL + "v1789027396/etv.png" },
-    { name: "Shiny Energy TV Woman (scythe)", price: 1600, demand: 1, imageUrl: CL + "v1789025688/Scythe_Energy_Tv_Women.webp" },
-    { name: "Shiny Engineer Camera", price: 25, demand: 3, imageUrl: CL + "v1789029955/engineer.webp" },
-    { name: "Shiny Enhanced Energy TV", price: 1500, demand: 1, imageUrl: CL + "v1789027396/etv.png" },
-    { name: "Shiny Enhanced Samurai Camera", price: 1, demand: 1, imageUrl: CL + "v1789115449/samurai_camera_guy_Enhanced.png" },
-    { name: "Shiny Enhanced Samurai TV", price: 1, demand: 1, imageUrl: CL + "v1789115450/Samurai_Tv_Guy.png" },
-    { name: "Shiny Frankengineer", price: 2, demand: 1, imageUrl: CL + "v1789115439/frankengineer.png" },
-    { name: "Shiny Frankengineer (shocked)", price: 4, demand: 1, imageUrl: CL + "v1789115439/frankengineer.png" },
-    { name: "Shiny Glitch Camera", price: 20, demand: 1, imageUrl: CL + "v1789115440/Glitched_camera_guy.png" },
-    { name: "Shiny Golden Buzzsaw Camera", price: 12, demand: 1, imageUrl: CL + "v1789028639/golden_saw.webp" },
-    { name: "Shiny Golden Crusher Camera", price: 40, demand: 1, imageUrl: CL + "v1789028643/golden_crusher.webp" },
-    { name: "Shiny Golden Disabler Camera", price: 100, demand: 1, imageUrl: CL + "v1789028652/golden_disabler.webp" },
-    { name: "Shiny Golden Engineer Camera", price: 120, demand: 5, imageUrl: CL + "v1789028660/golden_engineer.webp" },
-    { name: "Shiny Golden Hero Speaker (revived)", price: 150, demand: 6, imageUrl: CL + "v1789028665/golden_hero.webp" },
-    { name: "Shiny Golden Mace Camera", price: 10, demand: 2, imageUrl: CL + "v1789028632/golden_mace.webp" },
-    { name: "Shiny Golden Scientist TV", price: 200, demand: 3, imageUrl: CL + "v1789028657/golden_scientist.webp" },
-    { name: "Shiny Grillmaster TV", price: 30, demand: 1, imageUrl: CL + "v1789554920/Grill_Tv.webp" },
-    { name: "Shiny Grillmaster TV (chef)", price: 44, demand: 2, imageUrl: CL + "v1789473452/Chief.webp" },
-    { name: "Shiny Hero Speaker", price: 26, demand: 1, imageUrl: CL + "v1789029956/hero.webp" },
-    { name: "Shiny Hero Speaker (revived)", price: 30, demand: 1, imageUrl: CL + "v1789115442/Hero_Revive.png" },
-    { name: "Shiny Infected Titan Speaker", price: 110, demand: 5, imageUrl: CL + "v1789481761/infected.png" },
-    { name: "Shiny Large Red Laser Camera", price: 70, demand: 1, imageUrl: CL + "v1789029964/large_laser.webp" },
-    { name: "Shiny Moyai", price: 1750, demand: 6, imageUrl: CL + "v1789473452/moyai.webp" },
-    { name: "Shiny Neko TV", price: 270, demand: 1, imageUrl: CL + "v1789027734/Nekotv.webp" },
-    { name: "Shiny Neko TV (fallen)", price: 2520, demand: 1, imageUrl: CL + "v1789027722/Neko_Tv_Fallen.webp" },
-    { name: "Shiny Overcharged Mech Camera", price: 130, demand: 2, imageUrl: CL + "v1789473452/overcharged_mech.webp" },
-    { name: "Shiny Overcharged Titan Speaker", price: 50, demand: 2, imageUrl: CL + "v1789029461/huts.webp" },
-    { name: "Shiny Overcharged Titan Speaker (knife)", price: 500, demand: 4, imageUrl: CL + "v1789028277/overcharged_speaker_guy_Knife.webp" },
-    { name: "Shiny Overclocked Signed Construction Camera", price: 9999, demand: 1, imageUrl: CL + "v1789499992/Construction_Camera.webp" },
-    { name: "Shiny Pirate Speaker Woman (cannon)", price: 2, demand: 1, imageUrl: CL + "v1789115446/Pirate.png" },
-    { name: "Shiny Prototype Camera Toilet", price: 20, demand: 1, imageUrl: CL + "v1789484053/Prototype.png" },
-    { name: "Shiny Radiant Singularity", price: 1000, demand: 1, imageUrl: CL + "v1789473452/Radiant.webp" },
-    { name: "Shiny Red Laser Camera", price: 20, demand: 1, imageUrl: CL + "v1789029961/laser.webp" },
-    { name: "Shiny Samurai Camera", price: 1, demand: 1, imageUrl: CL + "v1789115449/samurai_camera_guy.png" },
-    { name: "Shiny Samurai Speaker", price: 0.7, demand: 1, imageUrl: CL + "v1789115449/Samurai_speaker_guy_Gourd.png" },
-    { name: "Shiny Samurai Speaker (gourd)", price: 1, demand: 2, imageUrl: CL + "v1789115449/Samurai_speaker_guy_Gourd.png" },
-    { name: "Shiny Samurai TV", price: 1, demand: 1, imageUrl: CL + "v1789115450/Samurai_Tv_Guy.png" },
-    { name: "Shiny Saw Titan Camera", price: 40, demand: 1, imageUrl: CL + "v1789029898/saw_utc.webp" },
-    { name: "Shiny Scientist TV", price: 8, demand: 1, imageUrl: CL + "v1789029958/scientist_tv.webp" },
-    { name: "Shiny Slotman", price: 3500, demand: 1, imageUrl: CL + "v1789025732/Slotman.webp" },
-    { name: "Shiny Slotman (highroller)", price: 7500, demand: 4, imageUrl: CL + "v1789025726/Slotman_highRoller.webp" },
-    { name: "Shiny Speaker Mortar", price: 2, demand: 1, imageUrl: CL + "v1789115444/mortar.png" },
-    { name: "Shiny Speaker Woman (katana)", price: 24, demand: 5, imageUrl: CL + "v1789481447/katana.png" },
-    { name: "Shiny Titan Camera", price: 20, demand: 5, imageUrl: CL + "v1789115500/Titan_Camera.png" },
-    { name: "Shiny Titan Cinema", price: 20, demand: 1, imageUrl: CL + "v1789029897/cinema.webp" },
-    { name: "Shiny Titan Drill", price: 1000, demand: 1, imageUrl: CL + "f_auto,q_auto/Drill_man" },
-    { name: "Shiny Titan Grill", price: 7000, demand: 4, imageUrl: CL + "v1789025615/Titan_Grill_man.webp" },
-    { name: "Shiny Titan Grill (full gas)", price: 6500, demand: 5, imageUrl: CL + "v1789025657/Titan_Grill_man_Full_Gas.webp" },
-    { name: "Shiny Titan Samurai (final)", price: 750, demand: 1, imageUrl: CL + "v1789025806/Samurai_Final.webp" },
-    { name: "Shiny Titan Samurai (head)", price: 40, demand: 1, imageUrl: CL + "v1789028282/samurai_titan_head.webp" },
-    { name: "Shiny Titan Samurai (lower)", price: 80, demand: 1, imageUrl: CL + "v1789028286/samurai_titan_lower.webp" },
-    { name: "Shiny Titan Samurai (upper)", price: 100, demand: 1, imageUrl: CL + "v1789028300/samurai_titan_upper.webp" },
-    { name: "Shiny Titan Sandcastle", price: 160, demand: 1, imageUrl: CL + "v1789028258/sandcastle.webp" },
-    { name: "Shiny Titan Sandcastle (fortified)", price: 180, demand: 4, imageUrl: CL + "v1789028264/sandcastle_fortified.webp" },
-    { name: "Shiny Titan Speaker", price: 20, demand: 5, imageUrl: CL + "v1789115453/Titan_speaker.png" },
-    { name: "Shiny Titan TV", price: 20, demand: 5, imageUrl: CL + "v1789115453/Titan_Tv.png" },
-    { name: "Shiny Toxic Titan Camera", price: 40, demand: 5, imageUrl: CL + "v1789029904/tutc.webp" },
-    { name: "Shiny Tub Engineer Camera (atomic)", price: 15, demand: 1, imageUrl: CL + "v1789115432/atomic.png" },
-    { name: "Shiny TV Woman (infernal)", price: 30, demand: 3, imageUrl: CL + "v1789115443/infernal.png" },
-    { name: "Shiny Upgraded Titan Camera", price: 40, demand: 4, imageUrl: CL + "v1789029900/utc.webp" },
-    { name: "Shiny Upgraded Titan Speaker", price: 20, demand: 4, imageUrl: CL + "v1789029902/uts.webp" },
-    { name: "Shiny Upgraded Titan TV", price: 180, demand: 3, imageUrl: CL + "v1789029463/uttv.webp" },
+    { name: "Shiny Astro Titan Camera", price: 40, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029460/astro.webp" },
+    { name: "Shiny Beach Speaker", price: 10, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115433/beach_speaker_guy.png" },
+    { name: "Shiny Bomb Woman", price: 2800, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025489/Bombwomen.webp" },
+    { name: "Shiny Bomb Woman (nuclear)", price: 3200, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025566/bomb_women_Nuclear.webp" },
+    { name: "Shiny Bunny Racer Camera", price: 90, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027857/bunnyracer.webp" },
+    { name: "Shiny Bunny Racer Camera MK.2", price: 200, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027864/bunnyracermk.2.webp" },
+    { name: "Shiny Camera Woman 3.0", price: 10, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115433/Camera_women_3.0.png" },
+    { name: "Shiny Captain Camera", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115433/captain_camera.png" },
+    { name: "Shiny Carrot Farmer Camera", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115433/carrot_camera_guy.png" },
+    { name: "Shiny CH4D Camera", price: 600, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115434/Ch4D.png" },
+    { name: "Shiny Chainsaw Titan Camera", price: 150, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028268/chainsaw_utc.webp" },
+    { name: "Shiny Chief Scientist Camera (command)", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473451/chief_camera.webp" },
+    { name: "Shiny Clock Woman", price: 1200, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025412/Clock_Women.webp" },
+    { name: "Shiny Clock Woman (future)", price: 4000, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/f_auto,q_auto/Clock_Women_future" },
+    { name: "Shiny Commander Camera", price: 12, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115436/commander.png" },
+    { name: "Shiny Dark Projector", price: 120, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/dark_projector.webp" },
+    { name: "Shiny Dark Projector (rental)", price: 200, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/dark_projector.webp" },
+    { name: "Shiny Dark Singularity", price: 30, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115437/dark_singularity.png" },
+    { name: "Shiny Dark Speaker 2.0", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789484052/dark_speaker_spear.png" },
+    { name: "Shiny Dark Speaker 2.0 (spear)", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789484052/dark_speaker_spear.png" },
+    { name: "Shiny Dave", price: 90, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029968/dave.webp" },
+    { name: "Shiny Diamond Camera Toilet", price: 200, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027871/diamond_toilet.webp" },
+    { name: "Shiny Energy TV", price: 1400, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027396/etv.png" },
+    { name: "Shiny Energy TV Woman (scythe)", price: 1600, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025688/Scythe_Energy_Tv_Women.webp" },
+    { name: "Shiny Engineer Camera", price: 25, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029955/engineer.webp" },
+    { name: "Shiny Enhanced Energy TV", price: 1500, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027396/etv.png" },
+    { name: "Shiny Enhanced Samurai Camera", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115449/samurai_camera_guy_Enhanced.png" },
+    { name: "Shiny Enhanced Samurai TV", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115450/Samurai_Tv_Guy.png" },
+    { name: "Shiny Frankengineer", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115439/frankengineer.png" },
+    { name: "Shiny Frankengineer (shocked)", price: 4, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115439/frankengineer.png" },
+    { name: "Shiny Glitch Camera", price: 20, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115440/Glitched_camera_guy.png" },
+    { name: "Shiny Golden Buzzsaw Camera", price: 12, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028639/golden_saw.webp" },
+    { name: "Shiny Golden Crusher Camera", price: 40, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028643/golden_crusher.webp" },
+    { name: "Shiny Golden Disabler Camera", price: 100, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028652/golden_disabler.webp" },
+    { name: "Shiny Golden Engineer Camera", price: 120, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028660/golden_engineer.webp" },
+    { name: "Shiny Golden Hero Speaker (revived)", price: 150, demand: 6, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028665/golden_hero.webp" },
+    { name: "Shiny Golden Mace Camera", price: 10, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028632/golden_mace.webp" },
+    { name: "Shiny Golden Scientist TV", price: 200, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028657/golden_scientist.webp" },
+    { name: "Shiny Grillmaster TV", price: 30, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789554920/Grill_Tv.webp" },
+    { name: "Shiny Grillmaster TV (chef)", price: 44, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/Chief.webp" },
+    { name: "Shiny Hero Speaker", price: 26, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029956/hero.webp" },
+    { name: "Shiny Hero Speaker (revived)", price: 30, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115442/Hero_Revive.png" },
+    { name: "Shiny Infected Titan Speaker", price: 110, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789481761/infected.png" },
+    { name: "Shiny Large Red Laser Camera", price: 70, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029964/large_laser.webp" },
+    { name: "Shiny Moyai", price: 1750, demand: 6, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/moyai.webp" },
+    { name: "Shiny Neko TV", price: 270, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027734/Nekotv.webp" },
+    { name: "Shiny Neko TV (fallen)", price: 2520, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789027722/Neko_Tv_Fallen.webp" },
+    { name: "Shiny Overcharged Mech Camera", price: 130, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/overcharged_mech.webp" },
+    { name: "Shiny Overcharged Titan Speaker", price: 50, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029461/huts.webp" },
+    { name: "Shiny Overcharged Titan Speaker (knife)", price: 500, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028277/overcharged_speaker_guy_Knife.webp" },
+    { name: "Shiny Overclocked Signed Construction Camera", price: 9999, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789499992/Construction_Camera.webp" },
+    { name: "Shiny Pirate Speaker Woman (cannon)", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115446/Pirate.png" },
+    { name: "Shiny Prototype Camera Toilet", price: 20, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789484053/Prototype.png" },
+    { name: "Shiny Radiant Singularity", price: 1000, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789473452/Radiant.webp" },
+    { name: "Shiny Red Laser Camera", price: 20, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029961/laser.webp" },
+    { name: "Shiny Samurai Camera", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115449/samurai_camera_guy.png" },
+    { name: "Shiny Samurai Speaker", price: 0.7, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115449/Samurai_speaker_guy_Gourd.png" },
+    { name: "Shiny Samurai Speaker (gourd)", price: 1, demand: 2, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115449/Samurai_speaker_guy_Gourd.png" },
+    { name: "Shiny Samurai TV", price: 1, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115450/Samurai_Tv_Guy.png" },
+    { name: "Shiny Saw Titan Camera", price: 40, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029898/saw_utc.webp" },
+    { name: "Shiny Scientist TV", price: 8, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029958/scientist_tv.webp" },
+    { name: "Shiny Slotman", price: 3500, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025732/Slotman.webp" },
+    { name: "Shiny Slotman (highroller)", price: 7500, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025726/Slotman_highRoller.webp" },
+    { name: "Shiny Speaker Mortar", price: 2, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115444/mortar.png" },
+    { name: "Shiny Speaker Woman (katana)", price: 24, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789481447/katana.png" },
+    { name: "Shiny Titan Camera", price: 20, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115500/Titan_Camera.png" },
+    { name: "Shiny Titan Cinema", price: 20, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029897/cinema.webp" },
+    { name: "Shiny Titan Drill", price: 1000, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/f_auto,q_auto/Drill_man" },
+    { name: "Shiny Titan Grill", price: 7000, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025615/Titan_Grill_man.webp" },
+    { name: "Shiny Titan Grill (full gas)", price: 6500, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025657/Titan_Grill_man_Full_Gas.webp" },
+    { name: "Shiny Titan Samurai (final)", price: 750, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025806/Samurai_Final.webp" },
+    { name: "Shiny Titan Samurai (head)", price: 40, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028282/samurai_titan_head.webp" },
+    { name: "Shiny Titan Samurai (lower)", price: 80, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028286/samurai_titan_lower.webp" },
+    { name: "Shiny Titan Samurai (upper)", price: 100, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028300/samurai_titan_upper.webp" },
+    { name: "Shiny Titan Sandcastle", price: 160, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028258/sandcastle.webp" },
+    { name: "Shiny Titan Sandcastle (fortified)", price: 180, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789028264/sandcastle_fortified.webp" },
+    { name: "Shiny Titan Speaker", price: 20, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115453/Titan_speaker.png" },
+    { name: "Shiny Titan TV", price: 20, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115453/Titan_Tv.png" },
+    { name: "Shiny Toxic Titan Camera", price: 40, demand: 5, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029904/tutc.webp" },
+    { name: "Shiny Tub Engineer Camera (atomic)", price: 15, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115432/atomic.png" },
+    { name: "Shiny TV Woman (infernal)", price: 30, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115443/infernal.png" },
+    { name: "Shiny Upgraded Titan Camera", price: 40, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029900/utc.webp" },
+    { name: "Shiny Upgraded Titan Speaker", price: 20, demand: 4, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029902/uts.webp" },
+    { name: "Shiny Upgraded Titan TV", price: 180, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029463/uttv.webp" },
     { name: "Shiny Witch Tv", price: 18, demand: 1, imageUrl: "https://res.cloudinary.com/rkxclrso/image/upload/v1791948499/Witch_Tv.png" },
     { name: "Shiny Witch Tv Broom", price: 20, demand: 1, imageUrl: "https://res.cloudinary.com/rkxclrso/image/upload/v1791948490/Witch_Tv_Evo.png" },
-    { name: "Shiny Zombie Titan TV", price: 800, demand: 1, imageUrl: CL + "v1789025840/Zombie_Titan_Tv_man.webp" },
-    { name: "Shiny Zombie Titan TV (enraged)", price: 700, demand: 3, imageUrl: CL + "v1789025844/Zombie_Titan_Tv_man_Enraged.webp" }
+    { name: "Shiny Zombie Titan TV", price: 800, demand: 1, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025840/Zombie_Titan_Tv_man.webp" },
+    { name: "Shiny Zombie Titan TV (enraged)", price: 700, demand: 3, imageUrl: "https://res.cloudinary.com/byjdyqnb/image/upload/v1789025844/Zombie_Titan_Tv_man_Enraged.webp" }
   ]
 };
 
@@ -1328,7 +1346,6 @@ renderStrip(); renderSel(); renderOffers();
    Profiles, inventories, offers, messages and reports are saved in your Firebase database (the same FIREBASE_URL as the votes).
    The Firebase rules must allow read and write on: profiles, names, inventories, trading, dms, reports, reportlog, blocks. */
 const BLOCK_DAYS = 7;          /* how long a violation blocks a player from trading */
-const REPORTS_TO_BLOCK = 3;    /* how many different players must report someone for the automatic block */
 const MAX_OFFERS = 5;          /* active listings per player */
 const OFFER_DAYS = 7;          /* a listing disappears after this many days */
 
@@ -1362,8 +1379,8 @@ async function fb(path, method = "GET", body) {
 }
 const dbErr = e => /\b(401|403)\b/.test(e.message) ? "The database rules block this. In Firebase open Realtime Database > Rules and allow the trading paths." : "Could not reach the database. Try again.";
 const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + "m ago" : m < 1440 ? Math.round(m / 60) + "h ago" : Math.round(m / 1440) + "d ago"; };
-const DC_AV = `<span class="av dcav"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dc"/></svg></span>`;
-const avatarImg = p => p && p.avatar ? `<img class="av" src="${esc(p.avatar)}" alt="">` : DC_AV;
+const DEFAULT_AV = "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115454/Titan_s_hammer.webp";   /* picture used when a player has no avatar */
+const avatarImg = p => p && p.avatar ? `<img class="av" src="${esc(p.avatar)}" alt="">` : `<img class="av def" src="${DEFAULT_AV}" alt="">`;
 
 /* ---- who am I: made automatically, saved on this device, sent to the database only when needed ---- */
 let me = LS.get("tftd-me", null);
@@ -1477,7 +1494,7 @@ const totalsHTML = t => `<span>Total: ${fmt(t)}</span><span class="tu"><img src=
 /* ---- profile button (top right) ---- */
 const profBtn = document.getElementById("profbtn"), profMenu = document.getElementById("profmenu");
 function updateProfBtn() {
-  profBtn.innerHTML = me.avatar ? `<img src="${esc(me.avatar)}" alt="">` : `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dc"/></svg>`;
+  profBtn.innerHTML = me.avatar ? `<img src="${esc(me.avatar)}" alt="">` : `<img class="def" src="${DEFAULT_AV}" alt="">`;
   profMenu.querySelector(".pm-name").textContent = me.name;
 }
 profBtn.addEventListener("click", e => { e.stopPropagation(); profMenu.classList.toggle("on"); });
@@ -1508,7 +1525,7 @@ function profileRender() {
       <label class="flab">Description</label><textarea id="pf-desc" maxlength="120" placeholder="Tell traders about you (max 120 characters)">${esc(me.desc || "")}</textarea>
       <label class="flab">Avatar</label>
       <div class="avrow"><span id="pf-av"></span><label class="dbtn give filebtn">Upload avatar<input type="file" id="pf-file" accept="image/*" hidden></label><button class="dbtn plain" id="pf-rm" type="button">Remove avatar</button></div>
-      <p class="none-yet">Without an avatar you get the grey Discord logo. Pictures are cropped square and shrunk. Inappropriate pictures get you reported and blocked from trading for ${BLOCK_DAYS} days.</p>
+      <p class="none-yet">Without an avatar you get the Titan Hammer picture. Pictures are cropped square and shrunk. Inappropriate pictures get you reported and blocked from trading for ${BLOCK_DAYS} days.</p>
       <div class="pmsg" id="pf-msg"></div><div class="mfoot"><button class="dbtn give" id="pf-save" type="button">Save profile</button></div></div>
     <div class="cside"><h2>Banned users</h2><div id="pf-banned"></div></div>
     <div class="cside"><h2>Blocked trade units</h2>
@@ -1609,7 +1626,7 @@ function invRender() {
 }
 
 /* ---- trading ---- */
-let offers = [], inbox = [], profiles = {}, tradeMode = "all";
+let offers = [], inbox = [], profiles = {}, crowns = {}, tradeMode = "all";
 async function myBlock() {
   try { const a = await fb("/blocks/" + me.id); return a && a.until > Date.now() ? a.until : 0; } catch (e) { return 0; }
 }
@@ -1618,7 +1635,7 @@ function tradeOpen() {
   const root = document.getElementById("tradebody");
   if (!root.dataset.built) {
     root.dataset.built = "1";
-    root.innerHTML = `<p class="note">Rules: no inappropriate names, pictures or messages. Breaking the rules, or getting reported by ${REPORTS_TO_BLOCK} different players, blocks you from trading for ${BLOCK_DAYS} days.</p>
+    root.innerHTML = `<p class="note">Rules: no inappropriate names, pictures or messages. Reports are reviewed by moderators. Breaking the rules blocks you from trading for ${BLOCK_DAYS} days.</p>
       <div class="tbar"><div class="tl"><button class="on" data-m="all" type="button">Offers</button><button data-m="mine" type="button">My Offers</button></div>
         <button class="dmbar" id="dmbar" type="button">Messages</button>
         <button class="dbtn give" id="listbtn" type="button">List</button></div>
@@ -1642,9 +1659,9 @@ async function loadTrade() {
   const msg = document.getElementById("tmsg");
   if (!msg) return;
   try {
-    const [o, b, d, pf] = await Promise.all([fb("/trading/offers"), fb("/blocks"), fb("/dms/" + me.id), fb("/profiles")]);
+    const [o, b, d, pf, cw] = await Promise.all([fb("/trading/offers"), fb("/blocks"), fb("/dms/" + me.id), fb("/profiles"), fb("/crowns")]);
     const blocks = b || {}, now = Date.now();
-    profiles = pf || {};
+    profiles = pf || {}; crowns = cw || {};
     offers = Object.entries(o || {}).map(([id, v]) => ({ id, ...v }))
       .filter(v => v.t > now - OFFER_DAYS * 86400000 && !(blocks[v.by] && blocks[v.by].until > now))
       .sort((x, y) => y.t - x.t);
@@ -1657,7 +1674,7 @@ function offerCard(o) {
   const p = profiles[o.by] || {}, nm = p.name || o.name || "Player";
   const side = arr => (arr || []).slice(0, 6).map(x => { const u = byName[x.n]; return u ? `<span class="tth ${u.rarity}" style="--c:${RARITIES[u.rarity]}" title="${esc(u.name)} x${x.q}"><img src="${esc(u.imageUrl)}" alt="">${x.q > 1 ? `<i>x${x.q}</i>` : ""}</span>` : ""; }).join("") + ((arr || []).length > 6 ? `<span class="more">+${arr.length - 6}</span>` : "");
   const mineO = o.by === me.id;
-  return `<div class="ocard" data-id="${esc(o.id)}"><div class="ohead">${avatarImg(p)}<div class="oname2"><b>${esc(nm)}</b>${p.desc ? `<span>${esc(p.desc)}</span>` : ""}</div><small>${ago(o.t)}</small></div>
+  return `<div class="ocard" data-id="${esc(o.id)}"><div class="ohead">${avatarImg(p)}<div class="oname2"><b>${esc(nm)}${crowns[o.by] ? ` <em class="crown">&#128081; ${crowns[o.by]}</em>` : ""}</b>${p.desc ? `<span>${esc(p.desc)}</span>` : ""}</div><small>${ago(o.t)}</small></div>
     <div class="oswap">
       <div class="oside"><h4>Offering</h4><div class="ounits">${side(o.offering)}</div><span class="ov">Value: ${fmt(sumArr(o.offering))}</span></div>
       <div class="oarrow">&rarr;</div>
@@ -1719,14 +1736,8 @@ function reportModal(t) {
       const rep = { reason: box.querySelector("#rr").value, note: box.querySelector("#rn").value.trim(), offer: t.id || null, t: Date.now() };
       await fb("/reports/" + t.by + "/" + me.id, "PUT", rep);
       if (box.querySelector("#rb").checked) { banUser(t.by, t.name); drawTrade(); }
-      const all2 = (await fb("/reports/" + t.by)) || {};
-      if (Object.keys(all2).length >= REPORTS_TO_BLOCK) {   /* enough different players reported: block for BLOCK_DAYS, then clear the reports */
-        await fb("/blocks/" + t.by, "PUT", { until: Date.now() + BLOCK_DAYS * 86400000, why: "reports" });
-        await fb("/reportlog/" + t.by + "/" + Date.now(), "PUT", all2);
-        await fb("/reports/" + t.by, "DELETE");
-      }
-      m("Report sent. Thank you.", true);
-      setTimeout(closeModal, 1200);
+      m("Report sent. A moderator will review it.", true);
+      setTimeout(closeModal, 1400);
     } catch (e) { m(dbErr(e)); }
   };
 }
@@ -1763,8 +1774,102 @@ function listModal() {
   };
   draw();
 }
+/* ---- moderator View (opens with a code) ----
+   This is a convenience lock, not real security: the code is checked inside the page.
+   To change the code: open the page, press F12, open Console, run   await modHash("your new code")
+   then paste the long result into MOD_CODE_HASH below. */
+const MOD_CODE_HASH = "ad54f63398c113795d539d0c44635bf2c3ea8f0f00db8031c5b35399f92e1a7d";
+async function modHash(t) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+let modOk = false, viewSec = "reported";
+const crownOf = (cr, id) => +(cr[id] || 0);
+const standingOf = (c, blocked) => blocked ? "Blocked" : c >= 10 ? "Excellent" : c >= 5 ? "Great" : c >= 2 ? "Good" : c >= 1 ? "Fair" : "New";
+const leftTxt = ms => { const d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000); return (d ? d + "d " : "") + h + "h " + m + "m"; };
+function viewRender() {
+  const root = document.getElementById("viewbody");
+  if (!modOk) {
+    root.dataset.built = "";
+    root.innerHTML = `<div class="pform"><h2>Moderator view</h2><p class="note">Enter the code to open this area.</p>
+      <input type="password" id="vcode" placeholder="Code" autocomplete="off"><div class="pmsg" id="vmsg"></div>
+      <div class="mfoot"><button class="dbtn give" id="vopen" type="button">Open</button></div></div>`;
+    const go = async () => {
+      const m = root.querySelector("#vmsg");
+      try {
+        if ((await modHash(root.querySelector("#vcode").value.trim())) === MOD_CODE_HASH) { modOk = true; viewRender(); }
+        else m.textContent = "Wrong code.";
+      } catch (e) { m.textContent = "Open the site over https to use the code."; }
+    };
+    root.querySelector("#vopen").onclick = go;
+    root.querySelector("#vcode").onkeydown = e => { if (e.key === "Enter") go(); };
+    return;
+  }
+  if (root.dataset.built) { viewDraw(); return; }
+  root.dataset.built = "1";
+  root.innerHTML = `<div class="tbar"><div class="tl"><button class="on" data-s="reported" type="button">Reported players</button><button data-s="blocked" type="button">Blocked players</button><button data-s="standing" type="button">Account standing</button></div>
+      <label class="search small" style="flex:1 1 220px"><div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="vfind" type="search" placeholder="Find a player by name..." autocomplete="off"></div></label>
+      <button class="dbtn give" id="vgo" type="button">Open profile</button></div>
+    <div class="pmsg" id="vmsg"></div><div id="vlist"></div>`;
+  root.querySelector(".tl").onclick = e => { const b = e.target.closest("button"); if (!b) return; viewSec = b.dataset.s; root.querySelectorAll(".tl button").forEach(x => x.classList.toggle("on", x === b)); viewDraw(); };
+  root.querySelector("#vgo").onclick = async () => {
+    const k = nameKey(root.querySelector("#vfind").value), m = root.querySelector("#vmsg");
+    if (!k) return;
+    try { const id = await fb("/names/" + k); if (!id) { m.textContent = "No player with that name."; return; } m.textContent = ""; playerModal(id); }
+    catch (e) { m.textContent = dbErr(e); }
+  };
+  root.querySelector("#vlist").onclick = e => { const r = e.target.closest(".vrow"); if (r) playerModal(r.dataset.id); };
+  viewDraw();
+}
+async function viewDraw() {
+  const out = document.getElementById("vlist"), msg = document.getElementById("vmsg");
+  if (!out) return;
+  out.innerHTML = `<p class="none-yet">Loading...</p>`;
+  try {
+    const [rep, blk, cr, pf] = (await Promise.all([fb("/reports"), fb("/blocks"), fb("/crowns"), fb("/profiles")])).map(x => x || {});
+    const now = Date.now();
+    const row = id => {
+      const p = pf[id] || {}, n = Object.keys(rep[id] || {}).length, b = blk[id] && blk[id].until > now ? blk[id].until - now : 0, c = crownOf(cr, id);
+      return `<div class="msgrow vrow" data-id="${esc(id)}">${avatarImg(p)}<div class="vinfo"><b>${esc(p.name || "Unknown player")}</b>
+        <span>Total reports on player: ${n}</span><span>Total time left for block: ${b ? leftTxt(b) : "Not blocked"}</span><span>Account standing: ${standingOf(c, !!b)} (&#128081; ${c})</span></div><button data-a="open" type="button">Open profile</button></div>`;
+    };
+    let ids;
+    if (viewSec === "reported") ids = Object.keys(rep).filter(id => Object.keys(rep[id] || {}).length).sort((a, b) => Object.keys(rep[b]).length - Object.keys(rep[a]).length);
+    else if (viewSec === "blocked") ids = Object.keys(blk).filter(id => blk[id] && blk[id].until > now).sort((a, b) => blk[a].until - blk[b].until);
+    else ids = Object.keys(pf).sort((a, b) => crownOf(cr, b) - crownOf(cr, a) || (pf[a].name || "").localeCompare(pf[b].name || "")).slice(0, 200);
+    out.innerHTML = ids.length ? ids.map(row).join("") : `<p class="none-yet">${viewSec === "reported" ? "No reported players." : viewSec === "blocked" ? "No blocked players." : "No players yet."}</p>`;
+    msg.textContent = "";
+  } catch (e) { out.innerHTML = ""; msg.textContent = dbErr(e); }
+}
+async function playerModal(id) {
+  const box = openModal(`<p class="none-yet">Loading...</p>`);
+  try {
+    const [p, rep, blk, c] = await Promise.all([fb("/profiles/" + id), fb("/reports/" + id), fb("/blocks/" + id), fb("/crowns/" + id)]);
+    const reps = Object.values(rep || {}).sort((x, y) => y.t - x.t), left = blk && blk.until > Date.now() ? blk.until - Date.now() : 0, cr = +c || 0;
+    box.querySelector(".mbox").innerHTML = `<div class="mhead"><h2>Player profile</h2><button class="dbtn plain" data-close type="button">Close</button></div>
+      <div class="pbar">${avatarImg(p)}<span>${esc((p && p.name) || "Unknown player")}</span></div>
+      ${p && p.desc ? `<p class="none-yet">${esc(p.desc)}</p>` : ""}
+      <div class="vinfo" style="margin:10px 0"><span>Total reports on player: ${reps.length}</span><span>Total time left for block: ${left ? leftTxt(left) : "Not blocked"}</span><span>Account standing: ${standingOf(cr, !!left)} (&#128081; ${cr})</span></div>
+      ${reps.length ? reps.slice(0, 10).map(r => `<div class="msgrow"><b>${esc(r.reason || "Report")}</b><small>${ago(r.t)}</small>${r.note ? `<p>${esc(r.note)}</p>` : ""}</div>`).join("") : ""}
+      <div class="pmsg" id="pmm"></div>
+      <div class="mfoot"><button class="dbtn give" data-a="crown+" type="button">Give crown</button><button class="dbtn plain" data-a="crown-" type="button">Remove crown</button>
+        <button class="dbtn recv" data-a="block" type="button">Block ${BLOCK_DAYS} days</button><button class="dbtn plain" data-a="unblock" type="button">Unblock</button><button class="dbtn plain" data-a="clear" type="button">Clear reports</button></div>`;
+    box.onclick = async e => {
+      const b = e.target.closest("[data-a]"); if (!b) return;
+      try {
+        const a = b.dataset.a;
+        if (a === "crown+") await fb("/crowns/" + id, "PUT", cr + 1);
+        else if (a === "crown-") await fb("/crowns/" + id, "PUT", Math.max(0, cr - 1));
+        else if (a === "block") await fb("/blocks/" + id, "PUT", { until: Date.now() + BLOCK_DAYS * 86400000, why: "moderator" });
+        else if (a === "unblock") await fb("/blocks/" + id, "DELETE");
+        else if (a === "clear") { if (rep) await fb("/reportlog/" + id + "/" + Date.now(), "PUT", rep); await fb("/reports/" + id, "DELETE"); }
+        playerModal(id); viewDraw();
+      } catch (err) { const m = box.querySelector("#pmm"); if (m) m.textContent = dbErr(err); }
+    };
+  } catch (e) { box.querySelector(".mbox").innerHTML = `<p class="none-yet">${esc(dbErr(e))}</p><div class="mfoot"><button class="dbtn plain" data-close type="button">Close</button></div>`; }
+}
 setInterval(() => { if (document.getElementById("page-trading").classList.contains("on") && !modalEl.classList.contains("on")) loadTrade(); }, 30000);
-function onPageShow(page) { if (page === "trading") tradeOpen(); else if (page === "inventory") invRender(); else if (page === "profile") profileRender(); }
+function onPageShow(page) { if (page === "trading") tradeOpen(); else if (page === "inventory") invRender(); else if (page === "profile") profileRender(); else if (page === "view") viewRender(); }
 </script>
 </body>
 </html>
