@@ -210,7 +210,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .discord:hover{box-shadow:0 0 14px rgba(88,101,242,.85);border-color:#fff}
 .discord svg{width:26px;height:26px;fill:#fff}
 body.listing-open .discord{display:none}
-@media(max-width:700px){.nav{padding:14px 14px 14px 68px}}
+@media(max-width:700px){.nav{padding:14px 68px}}
 
 /* popups */
 #modal{display:none}
@@ -271,18 +271,46 @@ body.listing-open .discord{display:none}
 .vote.rep{color:#ff8a8a;border-color:#5a2a33}
 .vote.rep:hover{background:#ff4d5e;color:#05070a;border-color:#ff4d5e}
 .lside{margin-top:14px}
+
+/* profile button (top right) + profile page */
+.profwrap{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.profbtn{width:44px;height:44px;border-radius:12px;background:#1a1d23;border:2px solid #25384a;display:grid;place-items:center;cursor:pointer;overflow:hidden;padding:0;transition:.15s}
+.profbtn:hover{border-color:var(--cyan);box-shadow:0 0 12px rgba(42,184,240,.4)}
+.profbtn svg{width:26px;height:26px;fill:#8a97a3}
+.profbtn img{width:100%;height:100%;object-fit:cover}
+.profmenu{display:none;position:absolute;right:0;top:54px;min-width:180px;background:var(--panel);border:2px solid var(--cyan);border-radius:10px;padding:10px;z-index:25;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.profmenu.on{display:block}
+.pm-name{font-weight:800;font-size:14px;margin-bottom:8px;overflow-wrap:anywhere}
+.profmenu button{width:100%;font:inherit;font-weight:800;font-size:14px;color:var(--text);background:#0d141c;border:2px solid #25384a;border-radius:8px;padding:8px;cursor:pointer}
+.profmenu button:hover{border-color:var(--cyan)}
+body.listing-open .profwrap{display:none}
+.dcav{display:inline-grid;place-items:center;background:#1a1d23}
+.dcav svg{width:70%;height:70%;fill:#8a97a3}
+.av{overflow:hidden;object-fit:cover}
+.cside input[type=text],.cside textarea{width:100%;font:inherit;color:var(--text);background:#0d141c;border:2px solid #25384a;border-radius:10px;padding:10px;margin:6px 0}
+.cside textarea{min-height:80px;resize:vertical}
+.flab{display:block;font-weight:800;font-size:13px;color:var(--muted);margin-top:10px}
+.avrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.avrow .av{width:64px;height:64px;border-radius:14px}
+.filebtn{display:inline-block;cursor:pointer}
+.oname2{display:flex;flex-direction:column;min-width:0}
+.oname2 span{font-size:12px;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.obtns{grid-template-columns:1fr 1.5fr 1fr}
+.obtns.one{grid-template-columns:1fr}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dc" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol></svg>
 <div class="wrap">
   <nav class="panel nav" id="nav">
-    <a class="discord" href="https://discord.gg/Th7hexy3Kq" target="_blank" rel="noopener noreferrer" aria-label="Join the Titan TD Discord server" title="Titan TD Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+    <a class="discord" href="https://discord.gg/Th7hexy3Kq" target="_blank" rel="noopener noreferrer" aria-label="Join the Titan TD Discord server" title="Titan TD Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dc"/></svg></a>
     <button data-page="list" class="on">Value List</button>
     <button data-page="votes">Votes</button>
     <button data-page="shinyvotes">Shiny Votes</button>
     <button data-page="calculator">Value Calculator</button>
     <button data-page="inventory">Inventory</button>
     <button data-page="trading">Trading</button>
+    <div class="profwrap"><button class="profbtn" id="profbtn" type="button" aria-label="Profile"></button><div class="profmenu" id="profmenu"><div class="pm-name"></div><button id="profedit" type="button">Edit profile</button></div></div>
   </nav>
 
   <section class="panel page on" id="page-list">
@@ -345,6 +373,11 @@ body.listing-open .discord{display:none}
   <section class="panel page" id="page-trading">
     <h1>Trading</h1>
     <div id="tradebody"></div>
+  </section>
+
+  <section class="panel page" id="page-profile">
+    <h1>Profile</h1>
+    <div id="profbody"></div>
   </section>
 </div>
 
@@ -1291,15 +1324,15 @@ document.getElementById("verdict").addEventListener("click", e => {
 });
 renderStrip(); renderSel(); renderOffers();
 
-/* ================= INVENTORY + TRADING =================
+/* ================= INVENTORY + TRADING + PROFILE =================
    Profiles, inventories, offers, messages and reports are saved in your Firebase database (the same FIREBASE_URL as the votes).
-   In the Firebase console the rules must allow read and write on: profiles, inventories, trading, dms, reports, reportlog, blocks. */
+   The Firebase rules must allow read and write on: profiles, names, inventories, trading, dms, reports, reportlog, blocks. */
 const BLOCK_DAYS = 7;          /* how long a violation blocks a player from trading */
 const REPORTS_TO_BLOCK = 3;    /* how many different players must report someone for the automatic block */
 const MAX_OFFERS = 5;          /* active listings per player */
 const OFFER_DAYS = 7;          /* a listing disappears after this many days */
 
-/* ---- word filter (names and messages) ---- */
+/* ---- word filter (names, descriptions and messages) ---- */
 const BAD_SUB = ["fuck","shit","bitch","dick","cocksuck","pussy","cunt","penis","vagina","nigga","nigger","faggot","whore","slut","rape","nazi","hitler","porn","larp","troll","trool","retard","dildo","blowjob","anus","nsfw","hentai","masturb","cumshot","pedo","molest"];
 const BAD_EXACT = ["ass","sex","cum","tit","tits","fap","fag","fagg","anal","dik","hoe","kys","cock","boob","boobs"];
 const ALLOWED = ["control","controller","patrol","petrol","grape","drape","scrape","peacock","cockpit","cocktail","hancock","uranus","scunthorpe","trolley","astrology","nigeria","nigerian"];
@@ -1321,20 +1354,42 @@ const LS = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 const nameKey = n => n.toLowerCase().replace(/[^a-z0-9]/g, "");
-function devId() {
-  let d = LS.get("tftd-dev", null);
-  if (!d) { d = Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b => b.toString(16).padStart(2, "0")).join(""); LS.set("tftd-dev", d); }
-  return d;
-}
 async function fb(path, method = "GET", body) {
   if (!FB) throw new Error("no database");
   const r = await fetch(FB + path + ".json", { method, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store" });
   if (!r.ok) throw new Error("db " + r.status);
   return r.json();
 }
+const dbErr = e => /\b(401|403)\b/.test(e.message) ? "The database rules block this. In Firebase open Realtime Database > Rules and allow the trading paths." : "Could not reach the database. Try again.";
 const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + "m ago" : m < 1440 ? Math.round(m / 60) + "h ago" : Math.round(m / 1440) + "d ago"; };
-const avatarImg = p => { const u = byName[p && p.avatar]; return u ? `<img class="av" src="${esc(u.imageUrl)}" alt="">` : `<span class="av"></span>`; };
-let me = LS.get("tftd-profile", null);   /* { name, key, avatar, owner } */
+const DC_AV = `<span class="av dcav"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dc"/></svg></span>`;
+const avatarImg = p => p && p.avatar ? `<img class="av" src="${esc(p.avatar)}" alt="">` : DC_AV;
+
+/* ---- who am I: made automatically, saved on this device, sent to the database only when needed ---- */
+let me = LS.get("tftd-me", null);
+if (!me || !me.id) {
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b => b.toString(16).padStart(2, "0")).join("");
+  me = { id, name: "Player" + Math.floor(1000 + Math.random() * 9000), desc: "", avatar: null, synced: false, shared: false };
+  LS.set("tftd-me", me);
+}
+const saveMe = () => LS.set("tftd-me", me);
+const pushProfile = () => fb("/profiles/" + me.id, "PUT", { name: me.name, desc: me.desc || "", avatar: me.avatar || null, t: Date.now() });
+async function ensureSynced() {
+  if (me.synced) return;
+  for (let i = 0; i < 5; i++) {
+    const ex = await fb("/names/" + nameKey(me.name));
+    if (!ex || ex === me.id) break;
+    me.name = "Player" + Math.floor(1000 + Math.random() * 9000);
+  }
+  await fb("/names/" + nameKey(me.name), "PUT", me.id);
+  await pushProfile();
+  me.synced = true; saveMe(); updateProfBtn();
+}
+/* personal lists, saved on this device */
+const getBanned = () => LS.get("tftd-banned", []);
+const isBanned = id => getBanned().some(x => x.id === id);
+function banUser(id, name) { if (id === me.id || isBanned(id)) return; const l = getBanned(); l.push({ id, name }); LS.set("tftd-banned", l); }
+const getBlockedUnits = () => LS.get("tftd-blockedunits", []);
 
 /* ---- shiny versions of units ---- */
 const SHINY_OF = {};
@@ -1419,44 +1474,99 @@ function qtyClick(e, arr, done) {
 }
 const totalsHTML = t => `<span>Total: ${fmt(t)}</span><span class="tu"><img src="${UTTV_IMG}" alt="">UTTVs: ${(t / UTTV).toFixed(2)}</span>`;
 
-/* ---- profile ---- */
-function profileForm(root, done) {
-  root.innerHTML = `<div class="pform"><h2>Create your profile</h2>
-    <p class="note">Pick a profile name and an avatar to use Inventory and Trading. Names can't be inappropriate or contain curse words. Avatars come from the unit pictures (no uploads). Breaking the rules gets you blocked from trading for ${BLOCK_DAYS} days.</p>
-    <input type="text" id="pname" maxlength="16" placeholder="Profile name (3-16 letters, numbers or _)" autocomplete="off">
-    <div class="none-yet">Pick your avatar:</div>
-    <div class="avgrid">${all.filter(u => u.rarity !== "shiny").map(u => `<button type="button" data-n="${esc(u.name)}" title="${esc(u.name)}"><img src="${esc(u.imageUrl)}" alt="" loading="lazy"></button>`).join("")}</div>
-    <div class="pmsg" id="pmsg"></div>
-    <div class="mfoot"><button class="dbtn give" id="psave" type="button">Create profile</button></div></div>`;
-  let av = null;
-  const msg = t => { root.querySelector("#pmsg").textContent = t; };
-  root.querySelector(".avgrid").onclick = e => {
-    const b = e.target.closest("button"); if (!b) return;
-    av = b.dataset.n;
-    root.querySelectorAll(".avgrid button").forEach(x => x.classList.toggle("sel", x === b));
+/* ---- profile button (top right) ---- */
+const profBtn = document.getElementById("profbtn"), profMenu = document.getElementById("profmenu");
+function updateProfBtn() {
+  profBtn.innerHTML = me.avatar ? `<img src="${esc(me.avatar)}" alt="">` : `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dc"/></svg>`;
+  profMenu.querySelector(".pm-name").textContent = me.name;
+}
+profBtn.addEventListener("click", e => { e.stopPropagation(); profMenu.classList.toggle("on"); });
+document.addEventListener("click", () => profMenu.classList.remove("on"));
+document.getElementById("profedit").addEventListener("click", () => { profMenu.classList.remove("on"); show("profile"); });
+updateProfBtn();
+
+/* ---- edit profile page ---- */
+function readAvatar(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = c.height = 96;
+      const s = Math.min(img.width, img.height);
+      c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 96, 96);
+      URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = () => rej(new Error("bad image"));
+    img.src = url;
+  });
+}
+function profileRender() {
+  const root = document.getElementById("profbody");
+  let pend;   /* undefined = avatar unchanged, null = removed, text = new picture */
+  root.innerHTML = `<div class="inv-wrap">
+    <div class="cside"><h2>Edit profile</h2>
+      <label class="flab">Name</label><input type="text" id="pf-name" maxlength="16" value="${esc(me.name)}" autocomplete="off">
+      <label class="flab">Description</label><textarea id="pf-desc" maxlength="120" placeholder="Tell traders about you (max 120 characters)">${esc(me.desc || "")}</textarea>
+      <label class="flab">Avatar</label>
+      <div class="avrow"><span id="pf-av"></span><label class="dbtn give filebtn">Upload avatar<input type="file" id="pf-file" accept="image/*" hidden></label><button class="dbtn plain" id="pf-rm" type="button">Remove avatar</button></div>
+      <p class="none-yet">Without an avatar you get the grey Discord logo. Pictures are cropped square and shrunk. Inappropriate pictures get you reported and blocked from trading for ${BLOCK_DAYS} days.</p>
+      <div class="pmsg" id="pf-msg"></div><div class="mfoot"><button class="dbtn give" id="pf-save" type="button">Save profile</button></div></div>
+    <div class="cside"><h2>Banned users</h2><div id="pf-banned"></div></div>
+    <div class="cside"><h2>Blocked trade units</h2>
+      <p class="none-yet">Offers that include a blocked unit are hidden from you. Shiny and normal versions are blocked separately.</p>
+      <div class="tools" style="margin:10px 0"><label class="search"><div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="bu-q" type="search" placeholder="Search a unit to block (try Shiny...)" autocomplete="off"></div></label></div>
+      <div class="offer" id="bu-res" style="min-height:0"></div>
+      <h2 style="margin-top:16px;font-size:20px">Blocked list</h2><div class="offer" id="bu-list" style="min-height:0"></div></div>
+  </div>`;
+  const $ = s => root.querySelector(s);
+  const msg = (t, ok) => { const e = $("#pf-msg"); e.textContent = t; e.classList.toggle("ok", !!ok); };
+  const prev = () => { $("#pf-av").innerHTML = avatarImg({ avatar: pend === undefined ? me.avatar : pend }); };
+  prev();
+  $("#pf-file").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    if (f.size > 8 * 1024 * 1024) return msg("Pick a picture under 8 MB.");
+    try { pend = await readAvatar(f); prev(); msg("Press Save profile to use it.", true); } catch (err) { msg("That file isn't a picture."); }
   };
-  root.querySelector("#psave").onclick = async () => {
-    const name = root.querySelector("#pname").value.trim();
-    if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) return msg("Use 3 to 16 letters, numbers or _.");
+  $("#pf-rm").onclick = () => { pend = null; prev(); msg("Press Save profile to remove it.", true); };
+  $("#pf-save").onclick = async () => {
+    const name = $("#pf-name").value.trim(), desc = $("#pf-desc").value.trim();
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) return msg("Name: 3 to 16 letters, numbers or _.");
     if (badWord(name)) return msg("That name isn't allowed. Pick a different one.");
-    if (!av) return msg("Pick an avatar.");
-    if (!FB) return msg("Profiles need the global database to be connected.");
-    const key = nameKey(name);
+    if (badText(desc)) return msg("The description has words that aren't allowed.");
+    const old = { ...me };
     try {
-      const ex = await fb("/profiles/" + key);
-      if (ex && ex.owner !== devId()) return msg("That name is taken.");
-      await fb("/profiles/" + key, "PUT", { name, avatar: av, owner: devId(), t: Date.now() });
-      me = { name, key, avatar: av, owner: devId() }; LS.set("tftd-profile", me);
-      done();
-    } catch (e) { msg("Could not reach the database. Try again."); }
+      if (nameKey(name) !== nameKey(me.name)) { const ex = await fb("/names/" + nameKey(name)); if (ex && ex !== me.id) return msg("That name is taken."); }
+      me.name = name; me.desc = desc; if (pend !== undefined) me.avatar = pend;
+      await fb("/names/" + nameKey(name), "PUT", me.id);
+      if (nameKey(old.name) !== nameKey(name) && old.synced) fb("/names/" + nameKey(old.name), "DELETE").catch(() => {});
+      await pushProfile();
+      me.synced = true; pend = undefined; saveMe(); updateProfBtn(); msg("Saved.", true);
+    } catch (e) { me = old; msg(dbErr(e)); }
   };
+  const drawBanned = () => {
+    const l = getBanned();
+    $("#pf-banned").innerHTML = l.length ? l.map(x => `<div class="msgrow"><b>${esc(x.name)}</b><div class="mb"><button data-unban="${esc(x.id)}" type="button">Unban</button></div></div>`).join("") : `<p class="none-yet">You haven't banned anyone. Banned users can't message you and their offers are hidden.</p>`;
+  };
+  const buRow = (u, blocked) => `<div class="orow ${u.rarity}" style="--c:${RARITIES[u.rarity]}"><img src="${esc(u.imageUrl)}" alt=""><div class="oinfo"><span class="oname">${esc(u.name)}</span><div class="obar"><span class="ov">${fmt(u.price)}</span><button class="dbtn ${blocked ? "plain" : "give"}" data-bu="${esc(u.name)}" type="button">${blocked ? "Unblock" : "Block"}</button></div></div></div>`;
+  const drawBU = () => {
+    const bl = getBlockedUnits(), q = $("#bu-q").value.trim().toLowerCase();
+    $("#bu-res").innerHTML = q ? (all.filter(u => u.name.toLowerCase().includes(q)).slice(0, 30).map(u => buRow(u, bl.includes(u.name))).join("") || `<p class="none-yet">No unit matches.</p>`) : "";
+    $("#bu-list").innerHTML = bl.length ? bl.filter(n => byName[n]).map(n => buRow(byName[n], true)).join("") : `<p class="none-yet">No blocked units.</p>`;
+  };
+  $("#bu-q").oninput = drawBU;
+  root.onclick = e => {
+    const un = e.target.closest("[data-unban]");
+    if (un) { LS.set("tftd-banned", getBanned().filter(x => x.id !== un.dataset.unban)); drawBanned(); return; }
+    const b = e.target.closest("[data-bu]");
+    if (b) { const n = b.dataset.bu, bl = getBlockedUnits(); LS.set("tftd-blockedunits", bl.includes(n) ? bl.filter(x => x !== n) : bl.concat(n)); drawBU(); }
+  };
+  drawBanned(); drawBU();
 }
 
-/* ---- inventory ---- */
+/* ---- inventory (works without a profile) ---- */
 let inv = LS.get("tftd-inv", []), invTimer = null;
 function invSave() {
   LS.set("tftd-inv", inv); clearTimeout(invTimer);
-  if (me && FB) invTimer = setTimeout(() => fb("/inventories/" + me.key, "PUT", { name: me.name, avatar: me.avatar, items: inv, t: Date.now() }).catch(() => {}), 800);
+  if (FB && me.synced && me.shared) invTimer = setTimeout(() => fb("/inventories/" + me.id, "PUT", { items: inv, t: Date.now() }).catch(() => {}), 800);
 }
 function invDraw() {
   document.getElementById("invlist").innerHTML = rowsHTML(inv, true);
@@ -1464,51 +1574,51 @@ function invDraw() {
 }
 function invRender() {
   const root = document.getElementById("invbody");
-  if (!me) { root.dataset.built = ""; profileForm(root, invRender); return; }
-  if (root.dataset.built !== me.key) {
-    root.dataset.built = me.key;
-    root.innerHTML = `<div class="pbar">${avatarImg(me)}<span>${esc(me.name)}</span></div>
-      <div class="inv-wrap">
-        <div class="cside"><div id="invpick"></div></div>
-        <div class="cside"><h2>My Inventory</h2><div class="offer" id="invlist"></div><div class="totals" id="invtot"></div>
-          <p class="none-yet" style="margin-top:8px">Saved automatically. Other players can look you up by name.</p></div>
-        <div class="cside"><h2>Look up a player</h2>
-          <div class="tools" style="margin:0 0 12px"><label class="search"><div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="invq" type="search" placeholder="Player name..." autocomplete="off"></div></label>
-          <button class="dbtn give" id="invgo" type="button">Look up</button></div><div id="invres"></div></div>
-      </div>`;
-    buildPicker(document.getElementById("invpick"), [{ label: "Add to Inventory", cls: "give", fn: (n, q) => { addItem(inv, n, q); invSave(); invDraw(); } }]);
-    document.getElementById("invlist").addEventListener("click", e => qtyClick(e, inv, () => { invSave(); invDraw(); }));
-    document.getElementById("invgo").onclick = async () => {
-      const k = nameKey(document.getElementById("invq").value), out = document.getElementById("invres");
-      if (!k) return;
-      out.innerHTML = `<p class="none-yet">Looking...</p>`;
-      try {
-        const r = await fb("/inventories/" + k);
-        if (!r) { out.innerHTML = `<p class="none-yet">No inventory found for that name.</p>`; return; }
-        const items = r.items || [];
-        out.innerHTML = `<div class="pbar">${avatarImg(r)}<span>${esc(r.name)}</span></div><div class="offer">${rowsHTML(items, false)}</div><div class="totals">${totalsHTML(sumArr(items))}</div>`;
-      } catch (e) { out.innerHTML = `<p class="none-yet">Could not reach the database.</p>`; }
-    };
-  }
+  if (root.dataset.built) { invDraw(); return; }
+  root.dataset.built = "1";
+  root.innerHTML = `<div class="inv-wrap">
+      <div class="cside"><div id="invpick"></div></div>
+      <div class="cside"><h2>My Inventory</h2><div class="offer" id="invlist"></div><div class="totals" id="invtot"></div>
+        <div class="mfoot"><button class="dbtn recv" id="invshare" type="button">Share my inventory</button></div><div class="pmsg" id="invmsg"></div>
+        <p class="none-yet">Your inventory is saved on this device. Press Share so other players can look you up by your profile name.</p></div>
+      <div class="cside"><h2>Look up a player</h2>
+        <div class="tools" style="margin:0 0 12px"><label class="search"><div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="invq" type="search" placeholder="Player name..." autocomplete="off"></div></label>
+        <button class="dbtn give" id="invgo" type="button">Look up</button></div><div id="invres"></div></div>
+    </div>`;
+  buildPicker(document.getElementById("invpick"), [{ label: "Add to Inventory", cls: "give", fn: (n, q) => { addItem(inv, n, q); invSave(); invDraw(); } }]);
+  document.getElementById("invlist").addEventListener("click", e => qtyClick(e, inv, () => { invSave(); invDraw(); }));
+  document.getElementById("invshare").onclick = async () => {
+    const m = document.getElementById("invmsg");
+    try { await ensureSynced(); await fb("/inventories/" + me.id, "PUT", { items: inv, t: Date.now() }); me.shared = true; saveMe(); m.textContent = "Shared as " + me.name + ". Change your name in your profile."; m.classList.add("ok"); }
+    catch (e) { m.textContent = dbErr(e); m.classList.remove("ok"); }
+  };
+  document.getElementById("invgo").onclick = async () => {
+    const k = nameKey(document.getElementById("invq").value), out = document.getElementById("invres");
+    if (!k) return;
+    out.innerHTML = `<p class="none-yet">Looking...</p>`;
+    try {
+      const id = await fb("/names/" + k);
+      if (!id) { out.innerHTML = `<p class="none-yet">No player with that name.</p>`; return; }
+      const [p, r] = await Promise.all([fb("/profiles/" + id), fb("/inventories/" + id)]);
+      if (!r) { out.innerHTML = `<p class="none-yet">That player hasn't shared an inventory.</p>`; return; }
+      const items = r.items || [];
+      out.innerHTML = `<div class="pbar">${avatarImg(p)}<span>${esc((p && p.name) || "Player")}</span></div>${p && p.desc ? `<p class="none-yet">${esc(p.desc)}</p>` : ""}<div class="offer">${rowsHTML(items, false)}</div><div class="totals">${totalsHTML(sumArr(items))}</div>`;
+    } catch (e) { out.innerHTML = `<p class="none-yet">${esc(dbErr(e))}</p>`; }
+  };
   invDraw();
 }
 
 /* ---- trading ---- */
-let offers = [], inbox = [], tradeMode = "all";
+let offers = [], inbox = [], profiles = {}, tradeMode = "all";
 async function myBlock() {
-  try {
-    const [a, b] = await Promise.all([fb("/blocks/" + me.key), fb("/blocks/d" + devId())]);
-    const u = Math.max((a && a.until) || 0, (b && b.until) || 0);
-    return u > Date.now() ? u : 0;
-  } catch (e) { return 0; }
+  try { const a = await fb("/blocks/" + me.id); return a && a.until > Date.now() ? a.until : 0; } catch (e) { return 0; }
 }
 const blockMsg = u => "You are blocked from trading until " + new Date(u).toLocaleDateString() + ".";
 function tradeOpen() {
   const root = document.getElementById("tradebody");
-  if (!me) { root.dataset.built = ""; profileForm(root, tradeOpen); return; }
-  if (root.dataset.built !== me.key) {
-    root.dataset.built = me.key;
-    root.innerHTML = `<p class="note">Rules: no inappropriate names, messages or content. Avatars are unit pictures only. Breaking the rules, or getting reported by ${REPORTS_TO_BLOCK} different players, blocks you from trading for ${BLOCK_DAYS} days.</p>
+  if (!root.dataset.built) {
+    root.dataset.built = "1";
+    root.innerHTML = `<p class="note">Rules: no inappropriate names, pictures or messages. Breaking the rules, or getting reported by ${REPORTS_TO_BLOCK} different players, blocks you from trading for ${BLOCK_DAYS} days.</p>
       <div class="tbar"><div class="tl"><button class="on" data-m="all" type="button">Offers</button><button data-m="mine" type="button">My Offers</button></div>
         <button class="dmbar" id="dmbar" type="button">Messages</button>
         <button class="dbtn give" id="listbtn" type="button">List</button></div>
@@ -1519,8 +1629,10 @@ function tradeOpen() {
     document.getElementById("tgrid").onclick = e => {
       const b = e.target.closest("[data-act]"); if (!b) return;
       const o = offers.find(x => x.id === b.closest(".ocard").dataset.id); if (!o) return;
-      if (b.dataset.act === "dm") dmModal(o.by, o.name, "About their listing");
-      else if (b.dataset.act === "rep") reportModal({ by: o.by, name: o.name, id: o.id });
+      const p = profiles[o.by] || {}, nm = p.name || o.name;
+      if (b.dataset.act === "dm") dmModal(o.by, nm, "About their listing");
+      else if (b.dataset.act === "rep") reportModal({ by: o.by, name: nm, id: o.id });
+      else if (b.dataset.act === "ban") { banUser(o.by, nm); drawTrade(); }
       else if (b.dataset.act === "del") fb("/trading/offers/" + o.id, "DELETE").then(loadTrade).catch(() => {});
     };
   }
@@ -1530,34 +1642,39 @@ async function loadTrade() {
   const msg = document.getElementById("tmsg");
   if (!msg) return;
   try {
-    const [o, b, d] = await Promise.all([fb("/trading/offers"), fb("/blocks"), fb("/dms/" + me.key)]);
-    const blocks = b || [], now = Date.now();
+    const [o, b, d, pf] = await Promise.all([fb("/trading/offers"), fb("/blocks"), fb("/dms/" + me.id), fb("/profiles")]);
+    const blocks = b || {}, now = Date.now();
+    profiles = pf || {};
     offers = Object.entries(o || {}).map(([id, v]) => ({ id, ...v }))
       .filter(v => v.t > now - OFFER_DAYS * 86400000 && !(blocks[v.by] && blocks[v.by].until > now))
       .sort((x, y) => y.t - x.t);
     inbox = Object.entries(d || {}).map(([id, v]) => ({ id, ...v })).sort((x, y) => y.t - x.t);
     msg.textContent = "";
-  } catch (e) { msg.textContent = "Could not load trades. Check your connection and the database rules."; }
+  } catch (e) { msg.textContent = dbErr(e); }
   drawTrade();
 }
 function offerCard(o) {
+  const p = profiles[o.by] || {}, nm = p.name || o.name || "Player";
   const side = arr => (arr || []).slice(0, 6).map(x => { const u = byName[x.n]; return u ? `<span class="tth ${u.rarity}" style="--c:${RARITIES[u.rarity]}" title="${esc(u.name)} x${x.q}"><img src="${esc(u.imageUrl)}" alt="">${x.q > 1 ? `<i>x${x.q}</i>` : ""}</span>` : ""; }).join("") + ((arr || []).length > 6 ? `<span class="more">+${arr.length - 6}</span>` : "");
-  const mineO = me && o.by === me.key;
-  return `<div class="ocard" data-id="${esc(o.id)}"><div class="ohead">${avatarImg(o)}<b>${esc(o.name)}</b><small>${ago(o.t)}</small></div>
+  const mineO = o.by === me.id;
+  return `<div class="ocard" data-id="${esc(o.id)}"><div class="ohead">${avatarImg(p)}<div class="oname2"><b>${esc(nm)}</b>${p.desc ? `<span>${esc(p.desc)}</span>` : ""}</div><small>${ago(o.t)}</small></div>
     <div class="oswap">
       <div class="oside"><h4>Offering</h4><div class="ounits">${side(o.offering)}</div><span class="ov">Value: ${fmt(sumArr(o.offering))}</span></div>
       <div class="oarrow">&rarr;</div>
       <div class="oside"><h4>Looking for</h4><div class="ounits">${side(o.asking)}</div><span class="ov">Value: ${fmt(sumArr(o.asking))}</span></div></div>
-    <div class="obtns">${mineO ? `<button class="vote" data-act="del" type="button">Remove listing</button>` : `<button class="vote" data-act="dm" type="button">DM</button><button class="vote rep" data-act="rep" type="button">Report violation</button>`}</div></div>`;
+    <div class="obtns ${mineO ? "one" : ""}">${mineO ? `<button class="vote" data-act="del" type="button">Remove listing</button>` : `<button class="vote" data-act="dm" type="button">DM</button><button class="vote rep" data-act="rep" type="button">Report violation</button><button class="vote" data-act="ban" type="button">Ban</button>`}</div></div>`;
 }
 function drawTrade() {
   const g = document.getElementById("tgrid"); if (!g) return;
-  const list = offers.filter(o => tradeMode === "all" || o.by === me.key);
-  g.innerHTML = list.length ? list.map(offerCard).join("") : `<p class="empty">${tradeMode === "mine" ? "You have no listings." : "No offers yet. Press List to post the first one."}</p>`;
-  const seen = LS.get("tftd-dmseen", 0), fresh = inbox.filter(m => m.t > seen).length, last = inbox[0];
+  const bl = new Set(getBlockedUnits());
+  const hidden = o => [...(o.offering || []), ...(o.asking || [])].some(x => bl.has(x.n));
+  const list = offers.filter(o => tradeMode === "mine" ? o.by === me.id : (o.by === me.id || (!isBanned(o.by) && !hidden(o))));
+  g.innerHTML = list.length ? list.map(offerCard).join("") : `<p class="empty">${tradeMode === "mine" ? "You have no listings." : "No offers to show. Press List to post one."}</p>`;
+  const vis = inbox.filter(m => !isBanned(m.fromId));
+  const seen = LS.get("tftd-dmseen", 0), fresh = vis.filter(m => m.t > seen).length, last = vis[0];
   document.getElementById("dmbar").innerHTML = `Messages${fresh ? ` (${fresh} new)` : ""}${last ? `<small>${esc(last.from)}: ${esc(last.text)}</small>` : ""}`;
 }
-function dmModal(toKey, toName, ctx) {
+function dmModal(toId, toName, ctx) {
   const box = openModal(`<h2>Message ${esc(toName)}</h2><p class="none-yet">${esc(ctx)}</p>
     <textarea id="dmt" maxlength="300" placeholder="Write your message (keep it clean)"></textarea><div class="pmsg" id="dmm"></div>
     <div class="mfoot"><button class="dbtn give" id="dms" type="button">Send</button><button class="dbtn plain" data-close type="button">Cancel</button></div>`);
@@ -1566,47 +1683,51 @@ function dmModal(toKey, toName, ctx) {
     const text = box.querySelector("#dmt").value.trim();
     if (!text) return m("Write a message first.");
     if (badText(text)) return m("That message has words that aren't allowed.");
-    const u = await myBlock(); if (u) return m(blockMsg(u));
-    try { await fb("/dms/" + toKey, "POST", { from: me.name, fromKey: me.key, text, ctx, t: Date.now() }); closeModal(); }
-    catch (e) { m("Could not send. Try again."); }
+    try {
+      const u = await myBlock(); if (u) return m(blockMsg(u));
+      await ensureSynced();
+      await fb("/dms/" + toId, "POST", { from: me.name, fromId: me.id, text, ctx, t: Date.now() });
+      closeModal();
+    } catch (e) { m(dbErr(e)); }
   };
 }
 function inboxModal() {
-  LS.set("tftd-dmseen", inbox.length ? inbox[0].t : Date.now());
+  const vis = inbox.filter(m => !isBanned(m.fromId));
+  LS.set("tftd-dmseen", vis.length ? vis[0].t : Date.now());
   const box = openModal(`<div class="mhead"><h2>Messages</h2><button class="dbtn plain" data-close type="button">Close</button></div>
-    ${inbox.length ? inbox.map(m => `<div class="msgrow" data-id="${esc(m.id)}"><b>${esc(m.from)}</b><small>${ago(m.t)}</small><p>${esc(m.text)}</p><div class="mb"><button data-a="reply" type="button">Reply</button><button data-a="rep" type="button">Report</button><button data-a="del" type="button">Delete</button></div></div>`).join("") : `<p class="none-yet">No messages yet.</p>`}`);
+    ${vis.length ? vis.map(m => `<div class="msgrow" data-id="${esc(m.id)}"><b>${esc(m.from)}</b><small>${ago(m.t)}</small><p>${esc(m.text)}</p><div class="mb"><button data-a="reply" type="button">Reply</button><button data-a="rep" type="button">Report</button><button data-a="ban" type="button">Ban</button><button data-a="del" type="button">Delete</button></div></div>`).join("") : `<p class="none-yet">No messages yet.</p>`}`);
   box.onclick = e => {
     const b = e.target.closest("[data-a]"); if (!b) return;
     const m = inbox.find(x => x.id === b.closest(".msgrow").dataset.id); if (!m) return;
-    if (b.dataset.a === "reply") dmModal(m.fromKey, m.from, "Reply");
-    else if (b.dataset.a === "rep") reportModal({ by: m.fromKey, name: m.from, id: null });
-    else fb("/dms/" + me.key + "/" + m.id, "DELETE").then(() => { inbox = inbox.filter(x => x.id !== m.id); inboxModal(); drawTrade(); }).catch(() => {});
+    if (b.dataset.a === "reply") dmModal(m.fromId, m.from, "Reply");
+    else if (b.dataset.a === "rep") reportModal({ by: m.fromId, name: m.from, id: null });
+    else if (b.dataset.a === "ban") { banUser(m.fromId, m.from); inboxModal(); drawTrade(); }
+    else fb("/dms/" + me.id + "/" + m.id, "DELETE").then(() => { inbox = inbox.filter(x => x.id !== m.id); inboxModal(); drawTrade(); }).catch(() => {});
   };
   drawTrade();
 }
 function reportModal(t) {
-  if (t.by === me.key) return;
+  if (!t.by || t.by === me.id) return;
   const box = openModal(`<h2>Report ${esc(t.name)}</h2>
-    <select id="rr"><option>Inappropriate name</option><option>NSFW or inappropriate avatar or content</option><option>Scamming</option><option>Harassment in messages</option><option>Other</option></select>
-    <textarea id="rn" maxlength="200" placeholder="What happened? (optional)"></textarea><div class="pmsg" id="rm"></div>
+    <select id="rr"><option>Inappropriate name</option><option>NSFW or inappropriate picture or content</option><option>Scamming</option><option>Harassment in messages</option><option>Other</option></select>
+    <textarea id="rn" maxlength="200" placeholder="What happened? (optional)"></textarea>
+    <label class="pk-sh"><input type="checkbox" id="rb"> Also ban this user (hide their offers and messages)</label><div class="pmsg" id="rm"></div>
     <div class="mfoot"><button class="dbtn give" id="rs" type="button">Send report</button><button class="dbtn plain" data-close type="button">Cancel</button></div>`);
   const m = (x, ok) => { const e = box.querySelector("#rm"); e.textContent = x; e.classList.toggle("ok", !!ok); };
   box.querySelector("#rs").onclick = async () => {
     try {
-      const rep = { reason: box.querySelector("#rr").value, note: box.querySelector("#rn").value.trim(), offer: t.id, t: Date.now() };
-      await fb("/reports/" + t.by + "/" + me.key, "PUT", rep);
+      const rep = { reason: box.querySelector("#rr").value, note: box.querySelector("#rn").value.trim(), offer: t.id || null, t: Date.now() };
+      await fb("/reports/" + t.by + "/" + me.id, "PUT", rep);
+      if (box.querySelector("#rb").checked) { banUser(t.by, t.name); drawTrade(); }
       const all2 = (await fb("/reports/" + t.by)) || {};
       if (Object.keys(all2).length >= REPORTS_TO_BLOCK) {   /* enough different players reported: block for BLOCK_DAYS, then clear the reports */
-        const blk = { until: Date.now() + BLOCK_DAYS * 86400000, why: "reports" };
-        await fb("/blocks/" + t.by, "PUT", blk);
-        const p = await fb("/profiles/" + t.by);
-        if (p && p.owner) await fb("/blocks/d" + p.owner, "PUT", blk);
+        await fb("/blocks/" + t.by, "PUT", { until: Date.now() + BLOCK_DAYS * 86400000, why: "reports" });
         await fb("/reportlog/" + t.by + "/" + Date.now(), "PUT", all2);
         await fb("/reports/" + t.by, "DELETE");
       }
       m("Report sent. Thank you.", true);
       setTimeout(closeModal, 1200);
-    } catch (e) { m("Could not send the report. Try again."); }
+    } catch (e) { m(dbErr(e)); }
   };
 }
 function listModal() {
@@ -1632,17 +1753,18 @@ function listModal() {
   box.querySelector("#lc").onclick = async () => {
     if (!d.offering.length || !d.asking.length) return m("Add at least one unit to Offering and one to Looking for.");
     if (d.offering.length > 12 || d.asking.length > 12) return m("Max 12 different units per side.");
-    const u = await myBlock(); if (u) return m(blockMsg(u));
-    if (offers.filter(o => o.by === me.key).length >= MAX_OFFERS) return m("You already have " + MAX_OFFERS + " listings. Remove one first.");
     try {
-      await fb("/trading/offers", "POST", { by: me.key, name: me.name, avatar: me.avatar, offering: d.offering, asking: d.asking, t: Date.now() });
+      const u = await myBlock(); if (u) return m(blockMsg(u));
+      if (offers.filter(o => o.by === me.id).length >= MAX_OFFERS) return m("You already have " + MAX_OFFERS + " listings. Remove one first.");
+      await ensureSynced();
+      await fb("/trading/offers", "POST", { by: me.id, name: me.name, offering: d.offering, asking: d.asking, t: Date.now() });
       closeModal(); loadTrade();
-    } catch (e) { m("Could not post the listing. Try again."); }
+    } catch (e) { m(dbErr(e)); }
   };
   draw();
 }
 setInterval(() => { if (document.getElementById("page-trading").classList.contains("on") && !modalEl.classList.contains("on")) loadTrade(); }, 30000);
-function onPageShow(page) { if (page === "trading") tradeOpen(); else if (page === "inventory") invRender(); }
+function onPageShow(page) { if (page === "trading") tradeOpen(); else if (page === "inventory") invRender(); else if (page === "profile") profileRender(); }
 </script>
 </body>
 </html>
