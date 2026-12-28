@@ -283,6 +283,7 @@ body.listing-open .discord{display:none}
 .pm-name{font-weight:800;font-size:14px;margin-bottom:8px;overflow-wrap:anywhere}
 .profmenu button{width:100%;font:inherit;font-weight:800;font-size:14px;color:var(--text);background:#0d141c;border:2px solid #25384a;border-radius:8px;padding:8px;cursor:pointer}
 .profmenu button:hover{border-color:var(--cyan)}
+.profmenu button+button{margin-top:6px}
 body.listing-open .profwrap{display:none}
 .dcav{display:inline-grid;place-items:center;background:#1a1d23}
 .dcav svg{width:70%;height:70%;fill:#8a97a3}
@@ -323,7 +324,7 @@ body.listing-open .profwrap{display:none}
     <button data-page="inventory">Inventory</button>
     <button data-page="trading">Trading</button>
     <button data-page="view">View</button>
-    <div class="profwrap"><button class="profbtn" id="profbtn" type="button" aria-label="Profile"></button><div class="profmenu" id="profmenu"><div class="pm-name"></div><button id="profedit" type="button">Edit profile</button></div></div>
+    <div class="profwrap"><button class="profbtn" id="profbtn" type="button" aria-label="Profile"></button><div class="profmenu" id="profmenu"><div class="pm-name"></div><button id="profedit" type="button">Edit profile</button><button id="imgtoggle" type="button"></button></div></div>
   </nav>
 
   <section class="panel page on" id="page-list">
@@ -425,9 +426,41 @@ body.listing-open .profwrap{display:none}
   <div class="side-in"><h2>Value Changes</h2><div id="changes"></div></div>
 </aside>
 <script>
+/* ---------- PICTURE HELPER ----------
+   Pictures load straight from their links. If one fails, the page retries it through a free picture proxy
+   (wsrv.nl, then images.weserv.nl) and, if that fails too, shows a plain tile instead of a broken icon.
+   The "Pictures" button in the profile menu can switch the proxy on for good (it is remembered in this browser).
+   If the proxy loads a picture after the direct link failed, the page switches it on by itself and keeps it on. */
+let IMG_FORCE = false, IMG_PREF = null;
+try { IMG_PREF = localStorage.getItem("tftd-imgproxy"); IMG_FORCE = IMG_PREF === "1"; } catch (e) {}
+const IMG_PROXY = [u => "https://wsrv.nl/?url=" + encodeURIComponent(u), u => "https://images.weserv.nl/?url=" + encodeURIComponent(u)];
+const px = u => IMG_FORCE && /^https?:/.test(u) ? IMG_PROXY[0](u) : u;
+const IMG_PH = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='8' fill='#1a1d23'/><path d='M12 34l8-10 6 7 4-5 6 8z' fill='#3b4049'/><circle cx='18' cy='16' r='3' fill='#3b4049'/></svg>");
+function imgOrig(img) {
+  if (img.dataset.orig) return img.dataset.orig;
+  let u = img.getAttribute("src") || "";
+  const m = u.match(/[?&]url=([^&]+)/);
+  if (m && /wsrv\.nl|weserv\.nl/.test(u)) u = decodeURIComponent(m[1]);
+  img.dataset.orig = u; return u;
+}
+window.addEventListener("error", e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || img.dataset.ph) return;
+  const o = imgOrig(img);
+  if (!/^https?:/.test(o)) { img.dataset.ph = "1"; img.src = IMG_PH; return; }
+  const seq = IMG_FORCE ? [IMG_PROXY[0](o), IMG_PROXY[1](o), o] : [o, IMG_PROXY[0](o), IMG_PROXY[1](o)];
+  const t = (+img.dataset.t || 0) + 1; img.dataset.t = t;
+  if (t < seq.length) img.src = seq[t]; else { img.dataset.ph = "1"; img.src = IMG_PH; }
+}, true);
+document.addEventListener("load", e => {   /* picture "load" events stop at the document, so listen there */
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.dataset.t || img.dataset.ph) return;
+  if (IMG_PREF === null && !IMG_FORCE && /wsrv\.nl|weserv\.nl/.test(img.src)) { try { localStorage.setItem("tftd-imgproxy", "1"); IMG_PREF = "1"; } catch (e2) {} }
+}, true);
+
 /* 1 UTTV = 100 value, 1 Upgraded Raid Key = 1 value */
 const UTTV = 100;
-const UTTV_IMG = "https://res.cloudinary.com/byjdyqnb/image/upload/v1789029463/uttv.webp";
+const UTTV_IMG = px("https://res.cloudinary.com/byjdyqnb/image/upload/v1789029463/uttv.webp");
 
 /* short link for the Shiny images below */
 const CL = "https://res.cloudinary.com/byjdyqnb/image/upload/";
@@ -733,7 +766,7 @@ const data = {
 const rank = Object.keys(RARITIES);
 const all = [];
 for (const r in data) data[r].forEach(({ name, price, demand, imageUrl }) => {
-  all.push({ name, price, demand, rarity: r, imageUrl: imageUrl || "" });
+  all.push({ name, price, demand, rarity: r, imageUrl: px(imageUrl || "") });
 });
 
 /* rarity tabs: [rarity key, label] */
@@ -1379,7 +1412,7 @@ async function fb(path, method = "GET", body) {
 }
 const dbErr = e => /\b(401|403)\b/.test(e.message) ? "The database rules block this. In Firebase open Realtime Database > Rules and allow the trading paths." : "Could not reach the database. Try again.";
 const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + "m ago" : m < 1440 ? Math.round(m / 60) + "h ago" : Math.round(m / 1440) + "d ago"; };
-const DEFAULT_AV = "https://res.cloudinary.com/byjdyqnb/image/upload/v1789115454/Titan_s_hammer.webp";   /* picture used when a player has no avatar */
+const DEFAULT_AV = px("https://res.cloudinary.com/byjdyqnb/image/upload/v1789115454/Titan_s_hammer.webp");   /* picture used when a player has no avatar */
 const avatarImg = p => p && p.avatar ? `<img class="av" src="${esc(p.avatar)}" alt="">` : `<img class="av def" src="${DEFAULT_AV}" alt="">`;
 
 /* ---- who am I: made automatically, saved on this device, sent to the database only when needed ---- */
@@ -1501,6 +1534,13 @@ profBtn.addEventListener("click", e => { e.stopPropagation(); profMenu.classList
 document.addEventListener("click", () => profMenu.classList.remove("on"));
 document.getElementById("profedit").addEventListener("click", () => { profMenu.classList.remove("on"); show("profile"); });
 updateProfBtn();
+const imgBtn = document.getElementById("imgtoggle");
+imgBtn.textContent = IMG_FORCE ? "Pictures: helper ON" : "Pictures: Auto";
+imgBtn.addEventListener("click", e => {   /* switches the picture helper on or off for good, then reloads */
+  e.stopPropagation();
+  try { localStorage.setItem("tftd-imgproxy", IMG_FORCE ? "0" : "1"); } catch (err) {}
+  location.reload();
+});
 
 /* ---- edit profile page ---- */
 function readAvatar(file) {
